@@ -1,17 +1,27 @@
 """Rebuild every number quoted in manuscript/letter.tex from results/*.json and check it occurs."""
 import json, os, re, sys
+import pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "..", "results")
 J = lambda n: json.load(open(os.path.join(R, n)))
 tex = re.sub(r"\s+", " ", open(os.path.join(H, "..", "manuscript", "letter.tex")).read())
 a2, a3, a4, a5, a7, a9, ef = J("a2_main_15000.json"), J("a3_validation.json")["summary"], J("a4_sanity.json"), J("a5_main.json"), J("a7_groundtruth_act.json"), J("a9_cluster_ci.json"), J("a5_effect_sizes.json")
 cen = J("a8_census_TH_TR_CL_AU_AE.json")["by_cc"]; ci = a9["census"]
 p = lambda x: f"{100*x:.0f}"
+V, C, X = J("a17_validation_by_rule.json"), J("a18_corrected_prevalence.json"), J("a19_exposure_relevance.json")
 v = a2["validation"]; spec, sens = v["specificity"][0], v["sensitivity"][0]
 m = a9["main"]
 chk = [
  f"{a2['n_series']:,} PM series at {a2['n_locations']:,} locations in 115 countries",
- f"sensitivity was {sens[0]:.2f} ({sens[1]:.2f}--{sens[2]:.2f}) and specificity {spec[0]:.2f} ({spec[1]:.2f}--{spec[2]:.2f})",
- f"(sensitivity {sens[0]:.2f}, specificity {spec[0]:.2f})",
+ f"a sensitivity of {sens[0]:.2f} ({sens[1]:.2f}--{sens[2]:.2f}) and a specificity of {spec[0]:.2f} ({spec[1]:.2f}--{spec[2]:.2f})",
+ f"sensitivity of {V['strict']['sensitivity'][0]:.2f} ({V['strict']['sensitivity'][1]:.2f}--{V['strict']['sensitivity'][2]:.2f}) and a specificity of {V['strict']['specificity'][0]:.3f} ({V['strict']['specificity'][1]:.3f}--{V['strict']['specificity'][2]:.3f})",
+ f"(sensitivity {V['strict']['sensitivity'][0]:.2f}, specificity {V['strict']['specificity'][0]:.3f})",
+ f"the two rules agree: {100*C['strict']['corrected']:.1f}\\% ({100*C['strict']['corrected_ci'][0]:.1f}--{100*C['strict']['corrected_ci'][1]:.1f}) and {100*C['lenient']['corrected']:.1f}\\% ({100*C['lenient']['corrected_ci'][0]:.1f}--{100*C['lenient']['corrected_ci'][1]:.1f})",
+ f"monthly maximum to a median {X['reference']['max_ratio'][0]:.2f} ({X['reference']['max_ratio'][1]:.2f}--{X['reference']['max_ratio'][2]:.2f})",
+ f"99th percentile to {X['reference']['p99_ratio'][0]:.2f} ({X['reference']['p99_ratio'][1]:.2f}--{X['reference']['p99_ratio'][2]:.2f})",
+ f"lag of {X['reference']['lag_h'][0]:.0f}~h (9--14~h for {p(X['reference']['share_lag_9_to_14'])}\\% of series)",
+ f"Applied to the {X['reference']['lag_h'][3]:,} usable reference",
+ f"(median ratio {X['reference']['max_ratio'][0]:.2f}) and lags the hourly signal by {X['reference']['lag_h'][0]:.0f} h",
+ f"was {X['act_civic']['pm25']['max_archive']:.1f}~\\ugm{{}}, against {X['act_civic']['pm25']['max_1h']:.1f}~\\ugm{{}}",
  f"mean sensitivity of {a3['sens_mean']:.2f} (range {a3['sens_range'][0]:.2f}--{a3['sens_range'][1]:.2f}",
  f"specificity of {a3['spec_mean']:.2f} ({a3['spec_range'][0]:.2f}--{a3['spec_range'][1]:.2f})",
  f"from {a4['monotonicity']['1']:.3f} for 1-h to {a4['monotonicity']['24']:.2f} for 24-h trailing means but was {a4['monotonicity']['48']:.2f} for 48-h",
@@ -32,6 +42,8 @@ chk += [f"lenient rule flags {p(ci['CL']['rm_lenient']['share'])}\\%",
         f"For {a5['unflagged']['n']} unflagged series the difference was ${a5['unflagged']['delta_mean']:.2f}$ (${a5['unflagged']['delta_ci'][0]:.2f}$ to ${a5['unflagged']['delta_ci'][1]:.2f}$)",
         f"Cohen's $d$ = {ef['cohens_d_flagged_vs_unflagged']:.2f}", f"in {p(a5['synthetic']['share_understated'])}\\% of them",
         f"median r {a5['flagged']['r_inst_median']:.2f} instead of {a5['flagged']['r_trail_median']:.2f}"]
+S = pd.read_csv(os.path.join(R, "a8_census_TH_TR_CL_AU_AE_series.csv")); S = S[S.month.str[:4] == "2026"].groupby("cc").rm_strict.mean()
+chk.append(f"{p(S['TH'])}\\% were flagged in Thailand, {p(S['CL'])}\\% in Chile and {p(S['AU'])}\\%")
 W = J("a12_within_country.json")
 f2 = lambda x: (f"$+$" if x >= 0 else "$-$") + f"{abs(x):.3f}"
 for cc in ("TH", "CL", "TR", "AU"):

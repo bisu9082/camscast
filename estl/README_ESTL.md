@@ -19,7 +19,10 @@ the CAMS global forecast through the Open-Meteo air-quality API. Raw downloads a
 | ground truth (ACT) | code/a7_groundtruth_act.py | a7_groundtruth_act.json |
 | census | code/a8_census.py, code/a9_cluster_ci.py | a8_census_*, a9_cluster_ci.json |
 | figures, SI tables | code/a10_figures.py, code/a13_si_tables.py | figures/, manuscript/si_*.tex |
-| number check | code/a11_verify_letter.py | (prints 35 phrases, 0 missing) |
+| validation by rule, corrected prevalence | code/a17_validation_by_rule.py, code/a18_corrected_prevalence.py | a17_*, a18_* |
+| peaks and timing | code/a19_exposure_relevance.py | a19_* |
+| completion reports (Korean; not part of the analysis) | code/a15_reports.py, code/a16_step8.py | — |
+| number check | code/a11_verify_letter.py | (prints 44 phrases, 0 missing) |
 
 Detector: r24_inc = corr(dx_t, dx_{t-24}) of hourly increments, acf1 = lag-1 autocorrelation;
 strict rule r24_inc <= -0.04 and acf1 >= 0.99; lenient rule <= 0.00 and >= 0.96.

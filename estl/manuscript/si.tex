@@ -15,7 +15,7 @@ Jin Yoo, Jeongyun Kim, Doo-Hee Lee, Ku Kang
 \end{center}
 
 \noindent Every value in this document is produced by the scripts named in each section from public
-data (code and derived results: camscast release v2.1.0, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 4. Tables: S1--S6. A separate
+data (code and derived results: camscast release v2.1.1, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 4. Tables: S1--S7. A separate
 file, \texttt{SI\_flagged\_series.csv}, lists every series classed as a 24-h running mean (516 series
 at 372 locations; random sample and census).
 
@@ -30,7 +30,12 @@ at 3,695 locations in 115 countries. A series was kept if it had at least 288 ho
 (\texttt{a6\_geo\_index.py}, \texttt{a8\_census.py}) the first daily file of every location was read to
 obtain its coordinates; 56,598 of 56,600 files were read and 55,122 locations could be assigned to a
 country. In 4,419 locations the longitude repeats the latitude to within 0.001$^{\circ}$; they were
-not plotted and may be missing from the country census.
+not plotted and may be missing from the country census. The daily files of archive location 326680 (Cerrillos II,
+Santiago, Chile) also contain records labelled with location 326685, which has no folder of its own in
+the archive. Its PM$_{2.5}$ and PM$_{10}$ series are both flagged and listed in
+\texttt{SI\_flagged\_series.csv}, but because countries were assigned through the coordinate index by
+location number they are not counted in the census of Chile (Table~S4; including them gives 38.0\%
+instead of 37.4\%) and are not drawn in Figure~1a (371 of 372 flagged locations shown).
 
 \section{Detector and its validation}
 \textbf{Features} (\texttt{a2\_detect.py}). For an hourly series $x$ on a complete UTC grid of one
@@ -60,8 +65,18 @@ performance on the other (95\% intervals from 10,000 bootstrap resamples).}
 \resizebox{\textwidth}{!}{\input{si_split}}
 \end{table}
 
-\textbf{Independent validation.} In the main sample the 1,110 reference series gave, for the lenient
-rule, sensitivity 0.937 [0.923, 0.951] and specificity 0.988 [0.982, 0.994].
+\textbf{Independent validation.} In the main sample the 1,110 reference series gave, for the strict
+rule, sensitivity 0.914 [0.897, 0.931] and specificity 0.997 [0.994, 1.000], and for the lenient
+rule, sensitivity 0.937 [0.923, 0.951] and specificity 0.988 [0.982, 0.994]
+(\texttt{a17\_validation\_by\_rule.py}; series bootstrap, 10,000 resamples).
+
+\textbf{Prevalence corrected for misclassification.} With these rates, the Rogan--Gladen estimate
+$(p + \mathrm{Sp} - 1)/(\mathrm{Se} + \mathrm{Sp} - 1)$ of the share of running means in the main
+sample is 2.84\% [2.15, 3.55] for the strict rule (observed 2.86\%) and 3.42\% [2.43, 4.39] for the
+lenient rule (observed 4.34\%); intervals from 10,000 joint resamples of locations and reference
+series (\texttt{a18\_corrected\_prevalence.py}). Most of the difference between the two rules is
+therefore explained by the lower specificity of the lenient rule. The correction assumes that the
+rates measured on networks in the United States and Europe hold elsewhere.
 
 \textbf{Sanity checks} (\texttt{a4\_sanity.py}, Table~S2). (1) Window length: the share flagged rises
 with the length of the trailing mean up to 24~h and falls for 48~h; the detector is specific to 24-h
@@ -109,6 +124,32 @@ reached.
 \resizebox{\textwidth}{!}{\input{si_act}}
 \end{table}
 
+\section{Peaks and timing}
+For each of the 1,110 reference series, the hourly series and its 24-h trailing mean (at least 18 of
+24 hours) were compared (\texttt{a19\_exposure\_relevance.py}; 1,108 series had at least 200 common
+hours). Medians with 95\% bootstrap intervals (10,000 resamples): ratio of monthly maxima 0.559
+[0.545, 0.574]; ratio of 99th percentiles 0.738 [0.727, 0.747]; lag maximising the correlation between
+the hourly series and the running mean 11~h [11, 12], within 9--14~h for 86\% of series (searched
+0--36~h). At Civic, Canberra (September 2026), the maximum of the agency's 1-h data was
+37.9~\ugm{} for PM$_{2.5}$ and 298.9~\ugm{} for PM$_{10}$, against 14.5 and 55.4~\ugm{} in the
+archive; the 99th percentiles were 26.0 and 49.8~\ugm{} against 13.6 and 53.9~\ugm{}. The
+PM$_{10}$ 99th percentile of the archive exceeds that of the 1-h data because a single high hour
+raises 24 consecutive values of the running mean. The correlation between the 1-h data and the
+archive peaked at a lag of 7~h for PM$_{2.5}$ and 9~h for PM$_{10}$.
+
+\begin{table}[h]\centering\small
+\caption{Peaks and timing of 24-h running means.}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Reference series (n = 1,108) & Civic PM$_{2.5}$ (archive / 1-h) \\
+\midrule
+Monthly maximum, ratio & 0.559 [0.545, 0.574] & 14.5 / 37.9 = 0.38 \\
+99th percentile, ratio & 0.738 [0.727, 0.747] & 13.6 / 26.0 = 0.52 \\
+Lag of maximum correlation (h) & 11 [11, 12] & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Effect on a model evaluation}
 Each series was compared with the CAMS global forecast at the same location and month (Open-Meteo air
 quality API, domain \texttt{cams\_global}, hourly, accessed 30 November 2026) as the correlation with
@@ -130,7 +171,8 @@ Scripts (Python 3; numpy, pandas, scipy, reverse\_geocoder): \texttt{a1\_sample\
 \texttt{a4\_sanity.py}, \texttt{a5\_impact.py}, \texttt{a6\_geo\_index.py},
 \texttt{a7\_groundtruth\_act.py}, \texttt{a8\_census.py}, \texttt{a9\_cluster\_ci.py},
 \texttt{a10\_figures.py}, \texttt{a11\_verify\_letter.py}, \texttt{a12\_within\_country.py},
-\texttt{a13\_si\_tables.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
+\texttt{a13\_si\_tables.py}, \texttt{a17\_validation\_by\_rule.py},
+\texttt{a18\_corrected\_prevalence.py}, \texttt{a19\_exposure\_relevance.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
 from the result files. To test a series of one's own, compute r24\_inc and acf1 as above and apply the
 strict rule.
 \end{document}
