@@ -1,0 +1,11 @@
+    series   loc  strict  lenient  strict_share
+cc                                             
+TH     140   120      66       70         0.471
+TR      57    44      39       45         0.684
+AU     112    78      18       20         0.161
+CL      43    31      12       28         0.279
+GB      91    79       2        4         0.022
+PT      13    12       1        1         0.077
+US    1455  1207       1       16         0.001
+countries with >=30 series: 27  of which strict>0: 6
+total strict 139 in TH+TR+CL+AU 135

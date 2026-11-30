@@ -1,0 +1,31 @@
+{
+ "flagged": {
+  "n": 13,
+  "r_inst_median": 0.17496222120390006,
+  "r_trail_median": 0.48770148842238165,
+  "delta_mean": 0.25668257021760366,
+  "delta_ci": [
+   0.15372735254170158,
+   0.34899171366547377
+  ],
+  "share_trail_gt_inst": 0.9230769230769231
+ },
+ "unflagged": {
+  "n": 40,
+  "r_inst_median": 0.2970524323044857,
+  "r_trail_median": 0.2628821515208628,
+  "delta_mean": -0.009836686395221594,
+  "delta_ci": [
+   -0.039663323236148275,
+   0.020705414830233144
+  ],
+  "share_trail_gt_inst": 0.475
+ },
+ "synthetic": {
+  "n": 39,
+  "r_inst_orig_median": 0.2868455384851364,
+  "r_inst_syn_median": 0.29668251340873175,
+  "r_trail_syn_median": 0.4364311375664042,
+  "share_understated": 0.8717948717948718
+ }
+}

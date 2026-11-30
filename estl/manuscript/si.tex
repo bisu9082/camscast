@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{booktabs,graphicx,url}
+\usepackage[labelfont=bf]{caption}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand*{\ugm}{\ensuremath{\mu\mathrm{g\,m^{-3}}}}
+\begin{document}\sloppy
+\begin{center}
+{\large\bfseries Supporting Information}\\[4pt]
+Hourly particulate matter records in a global open air-quality archive are often 24-hour running means\\[2pt]
+Jin Yoo, Jeongyun Kim, Doo-Hee Lee, Ku Kang
+\end{center}
+
+\noindent Every value in this document is produced by the scripts named in each section from public
+data (code and derived results: camscast release v2.1.0, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 4. Tables: S1--S6. A separate
+file, \texttt{SI\_flagged\_series.csv}, lists every series classed as a 24-h running mean (516 series
+at 372 locations; random sample and census).
+
+\section{Data}
+The public OpenAQ archive (bucket \texttt{openaq-data-archive}) holds one compressed file per location
+and day. On 30 November 2026 it listed 56,600 locations. For each location of a sample we listed the
+years and months present, took the latest month up to October 2026 and downloaded its daily files
+(\texttt{a1\_sample\_fetch.py}). The pilot sample (3,000 locations, seed 20261130) yielded 978 PM
+series at 732 locations; the main sample (15,000 other locations, seed 20261201) yielded 4,862 series
+at 3,695 locations in 115 countries. A series was kept if it had at least 288 hourly values (60\% of
+20 days). Countries were assigned by reverse geocoding of the coordinates. For the census
+(\texttt{a6\_geo\_index.py}, \texttt{a8\_census.py}) the first daily file of every location was read to
+obtain its coordinates; 56,598 of 56,600 files were read and 55,122 locations could be assigned to a
+country. In 4,419 locations the longitude repeats the latitude to within 0.001$^{\circ}$; they were
+not plotted and may be missing from the country census.
+
+\section{Detector and its validation}
+\textbf{Features} (\texttt{a2\_detect.py}). For an hourly series $x$ on a complete UTC grid of one
+month: r24\_inc, the correlation between hourly increments $\Delta x_t$ and $\Delta x_{t-24}$; acf1,
+the lag-1 autocorrelation of $x$; the ratio of the standard deviation of increments to that of $x$; and
+the share of zero increments. For a trailing 24-h mean of hourly values $h$,
+$\Delta x_t = (h_t - h_{t-24})/24$, so r24\_inc is $-0.5$ for uncorrelated $h$.
+
+\textbf{First rule, replaced.} A rule fixed before the pilot (r24\_inc $\le -0.25$ and
+acf1 $\ge 0.95$) classed none of the 238 reference series as running means (specificity 1.000) but
+only 42\% of the same series after a 24-h trailing mean (sensitivity 0.420), because day-to-day
+persistence of PM raises r24\_inc of a running mean towards zero and because gaps removed many
+synthetic values when 24 of 24 hours were required. The synthetic mean was recomputed with at least
+18 of 24 hours and the thresholds were set by split-half calibration (\texttt{a2b\_calib.py},
+\texttt{a3\_validate.py}).
+
+\textbf{Split-half calibration.} Reference series: PM series of multi-pollutant stations in the United
+States and Europe (presumed hourly), each paired with its 24-h trailing mean. For each of ten seeds the
+pairs were split in half, thresholds were chosen on one half by Youden's index over a grid
+(r24\_inc from $-0.40$ to 0.00 in steps of 0.02; acf1 from 0.90 to 0.99 in steps of 0.01) and the
+other half was used for testing (Table~S1). The strictest and most lenient chosen thresholds define the
+two rules used: strict ($-0.04$, 0.99) and lenient (0.00, 0.96).
+
+\begin{table}[h]\centering\small
+\caption{Split-half calibration on the pilot reference set: thresholds chosen on one half and
+performance on the other (95\% intervals from 10,000 bootstrap resamples).}
+\resizebox{\textwidth}{!}{\input{si_split}}
+\end{table}
+
+\textbf{Independent validation.} In the main sample the 1,110 reference series gave, for the lenient
+rule, sensitivity 0.937 [0.923, 0.951] and specificity 0.988 [0.982, 0.994].
+
+\textbf{Sanity checks} (\texttt{a4\_sanity.py}, Table~S2). (1) Window length: the share flagged rises
+with the length of the trailing mean up to 24~h and falls for 48~h; the detector is specific to 24-h
+windows, so the shares in the main text are lower bounds for running means of any length. (2) Series
+with their time order shuffled are never flagged. (3) Sensitivity and specificity are similar for the
+United States and Europe and for PM$_{2.5}$ and PM$_{10}$. (4) In the archive of the 19 Abu Dhabi
+monitors, known to hold 24-h running means for 2022--2024, 74\% (strict) and 84\% (lenient) of
+station-months are flagged. The 35 station-months missed by the strict rule have fewer hourly
+values (median 341 against 665 hours); for 22 of them the features could not be computed, and the
+other 13 have a negative r24\_inc (median $-0.47$) but a lag-1 autocorrelation just below 0.99
+(median 0.988).
+
+\begin{table}[h]\centering\small
+\caption{Sanity checks of the detector.}
+\input{si_sanity}
+\end{table}
+
+\section{Prevalence and census}
+\begin{table}[h]\centering\small
+\caption{Share (\%) of PM series classed as 24-h running means in the main random sample (95\%
+intervals; series bootstrap unless stated).}
+\resizebox{\textwidth}{!}{\input{si_prevalence}}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Census of every archive location in five countries (latest month per location; 95\%
+location-bootstrap intervals). $^a$The archive of the 19 Abu Dhabi monitors ends in May 2024 with
+fewer than 20 days, so they do not enter the census; the UAE series analysed are other locations.}
+\resizebox{\textwidth}{!}{\input{si_census}}
+\end{table}
+
+\section{Ground truth in the Australian Capital Territory}
+The ACT Government publishes for each station and hour the 1-h concentration (\texttt{pm2\_5\_1\_hr},
+\texttt{pm10\_1\_hr}) and the value used for its air-quality index (\texttt{pm2\_5}, \texttt{pm10})
+(\texttt{a7\_groundtruth\_act.py}). The archived series of the Civic station (OpenAQ location 9466)
+for September 2026 matches the index-basis value, which is itself the 24-h mean of the 1-h values
+(r = 0.97 for PM$_{2.5}$, 0.9995 for PM$_{10}$), and not the 1-h concentration (Table~S5). For
+T\"urkiye and Chile no comparison was possible: the Chilean national portal (SINCA) returned HTTP 403
+from both our cloud environment and a desktop computer, and the Turkish national portal could not be
+reached.
+
+\begin{table}[h]\centering\small
+\caption{Archived series of Civic, Canberra, against the agency's two published quantities
+(MAD: median absolute difference, \ugm{}).}
+\resizebox{\textwidth}{!}{\input{si_act}}
+\end{table}
+
+\section{Effect on a model evaluation}
+Each series was compared with the CAMS global forecast at the same location and month (Open-Meteo air
+quality API, domain \texttt{cams\_global}, hourly, accessed 30 November 2026) as the correlation with
+the model at the same hour and with the model's 24-h trailing mean (at least 18 of 24 hours)
+(\texttt{a5\_impact.py}, \texttt{a12\_within\_country.py}). Flagged series: strict rule; unflagged
+series: not flagged by the lenient rule. The difference between groups in the random sample has
+Cohen's $d$ = 1.31 (Mann--Whitney $p = 4\times10^{-21}$; the flagged differences are not normal,
+Shapiro--Wilk $p$ = 0.03); within the four countries, pooled $d$ = 0.89 ($p = 3\times10^{-16}$).
+
+\begin{table}[h]\centering\small
+\caption{Correlation with the CAMS global forecast at the same hour and after 24-h averaging of the
+model.}
+\resizebox{\textwidth}{!}{\input{si_impact}}
+\end{table}
+
+\section{Code}
+Scripts (Python 3; numpy, pandas, scipy, reverse\_geocoder): \texttt{a1\_sample\_fetch.py},
+\texttt{a1b\_assemble.py}, \texttt{a2\_detect.py}, \texttt{a2b\_calib.py}, \texttt{a3\_validate.py},
+\texttt{a4\_sanity.py}, \texttt{a5\_impact.py}, \texttt{a6\_geo\_index.py},
+\texttt{a7\_groundtruth\_act.py}, \texttt{a8\_census.py}, \texttt{a9\_cluster\_ci.py},
+\texttt{a10\_figures.py}, \texttt{a11\_verify\_letter.py}, \texttt{a12\_within\_country.py},
+\texttt{a13\_si\_tables.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
+from the result files. To test a series of one's own, compute r24\_inc and acf1 as above and apply the
+strict rule.
+\end{document}

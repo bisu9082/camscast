@@ -1,0 +1,22 @@
+{
+ "Civic_pm25": {
+  "n_hours": 696,
+  "mad_vs_1h": 3.03,
+  "mad_vs_aqi_basis": 0.02999999999999936,
+  "share_equal_aqi_basis_0p05": 0.9727011494252874,
+  "r_vs_1h": 0.3466223125671334,
+  "r_vs_aqi_basis": 0.9999479808832802,
+  "r_aqi_basis_vs_own_24h_mean_of_1h": 0.9716257909209188,
+  "mad_aqi_basis_vs_own_24h_mean": 0.49291666666666645
+ },
+ "Civic_pm10": {
+  "n_hours": 707,
+  "mad_vs_1h": 4.41,
+  "mad_vs_aqi_basis": 0.02000000000000135,
+  "share_equal_aqi_basis_0p05": 0.942008486562942,
+  "r_vs_1h": 0.44832823126337756,
+  "r_vs_aqi_basis": 0.9999947630434193,
+  "r_aqi_basis_vs_own_24h_mean_of_1h": 0.9995024914115654,
+  "mad_aqi_basis_vs_own_24h_mean": 0.049999999999998934
+ }
+}

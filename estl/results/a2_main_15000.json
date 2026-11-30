@@ -1,0 +1,951 @@
+{
+ "n_series": 4862,
+ "n_locations": 3695,
+ "n_multipollutant_series": 2514,
+ "validation": {
+  "n_ref_series": 1110,
+  "specificity": [
+   [
+    0.9882882882882883,
+    0.9819594594594594,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9945945945945946
+   ],
+   [
+    0.9882882882882883,
+    0.981081081081081,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9945945945945946
+   ],
+   [
+    0.9882882882882883,
+    0.9819819819819819,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.981081081081081,
+    0.9936936936936936
+   ],
+   [
+    0.9882882882882883,
+    0.981081081081081,
+    0.9936936936936936
+   ]
+  ],
+  "sensitivity": [
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9513513513513514
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504729729729726
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9504504504504504
+   ],
+   [
+    0.9369369369369369,
+    0.9225225225225225,
+    0.9513513513513514
+   ]
+  ]
+ },
+ "prevalence": {
+  "strict_all": [
+   0.028589058000822707,
+   0.024059029206088035,
+   0.033525298231180584
+  ],
+  "strict_multipollutant": [
+   0.0294351630867144,
+   0.023070803500397773,
+   0.03619729514717582
+  ],
+  "strict_pm_only": [
+   0.02768313458262351,
+   0.02129471890971039,
+   0.034497444633730834
+  ],
+  "lenient_all": [
+   0.04339777869189634,
+   0.03784450843274373,
+   0.04936240230357877
+  ],
+  "lenient_multipollutant": [
+   0.041766109785202864,
+   0.03420843277645187,
+   0.049721559268098646
+  ],
+  "lenient_pm_only": [
+   0.04514480408858603,
+   0.03705281090289608,
+   0.05366269165247019
+  ]
+ },
+ "by_country": {
+  "AE": {
+   "series": 4,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "AM": {
+   "series": 10,
+   "locations": 10,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "AR": {
+   "series": 14,
+   "locations": 10,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "AT": {
+   "series": 72,
+   "locations": 52,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "AU": {
+   "series": 112,
+   "locations": 78,
+   "rm_strict": 18,
+   "rm": 20,
+   "rm_locations": 10
+  },
+  "BA": {
+   "series": 12,
+   "locations": 9,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BD": {
+   "series": 4,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BE": {
+   "series": 56,
+   "locations": 32,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BF": {
+   "series": 4,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BG": {
+   "series": 42,
+   "locations": 27,
+   "rm_strict": 0,
+   "rm": 2,
+   "rm_locations": 2
+  },
+  "BO": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BR": {
+   "series": 22,
+   "locations": 14,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BS": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BT": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "BZ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CA": {
+   "series": 124,
+   "locations": 119,
+   "rm_strict": 0,
+   "rm": 5,
+   "rm_locations": 5
+  },
+  "CD": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CH": {
+   "series": 23,
+   "locations": 21,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CI": {
+   "series": 9,
+   "locations": 6,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CL": {
+   "series": 43,
+   "locations": 31,
+   "rm_strict": 12,
+   "rm": 28,
+   "rm_locations": 21
+  },
+  "CM": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CN": {
+   "series": 106,
+   "locations": 58,
+   "rm_strict": 0,
+   "rm": 2,
+   "rm_locations": 2
+  },
+  "CO": {
+   "series": 5,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CY": {
+   "series": 12,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "CZ": {
+   "series": 7,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "DE": {
+   "series": 251,
+   "locations": 163,
+   "rm_strict": 0,
+   "rm": 3,
+   "rm_locations": 3
+  },
+  "DK": {
+   "series": 7,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "EE": {
+   "series": 9,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "EG": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "ES": {
+   "series": 97,
+   "locations": 72,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "FI": {
+   "series": 15,
+   "locations": 11,
+   "rm_strict": 0,
+   "rm": 2,
+   "rm_locations": 1
+  },
+  "FJ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "FK": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "FR": {
+   "series": 135,
+   "locations": 82,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GB": {
+   "series": 91,
+   "locations": 79,
+   "rm_strict": 2,
+   "rm": 4,
+   "rm_locations": 3
+  },
+  "GD": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GE": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GH": {
+   "series": 8,
+   "locations": 8,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GM": {
+   "series": 3,
+   "locations": 3,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GP": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GR": {
+   "series": 16,
+   "locations": 12,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "GT": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "HK": {
+   "series": 13,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 2,
+   "rm_locations": 2
+  },
+  "HN": {
+   "series": 6,
+   "locations": 6,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "HR": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "HU": {
+   "series": 36,
+   "locations": 25,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "ID": {
+   "series": 15,
+   "locations": 15,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IE": {
+   "series": 21,
+   "locations": 12,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IL": {
+   "series": 6,
+   "locations": 5,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IN": {
+   "series": 303,
+   "locations": 162,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IQ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IS": {
+   "series": 7,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "IT": {
+   "series": 23,
+   "locations": 20,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "JE": {
+   "series": 9,
+   "locations": 9,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "JO": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "JP": {
+   "series": 303,
+   "locations": 303,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "KG": {
+   "series": 4,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "KH": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "KP": {
+   "series": 2,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "KR": {
+   "series": 362,
+   "locations": 182,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "KZ": {
+   "series": 48,
+   "locations": 48,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "LA": {
+   "series": 24,
+   "locations": 24,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "LB": {
+   "series": 7,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "LR": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "LU": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "LV": {
+   "series": 4,
+   "locations": 3,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MA": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MD": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "ME": {
+   "series": 6,
+   "locations": 3,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MK": {
+   "series": 2,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MM": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MN": {
+   "series": 3,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MQ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MT": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MU": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MW": {
+   "series": 10,
+   "locations": 10,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MX": {
+   "series": 57,
+   "locations": 38,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "MY": {
+   "series": 7,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "NG": {
+   "series": 21,
+   "locations": 20,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "NI": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "NL": {
+   "series": 58,
+   "locations": 47,
+   "rm_strict": 0,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "NO": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "NP": {
+   "series": 16,
+   "locations": 16,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "NZ": {
+   "series": 13,
+   "locations": 11,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PH": {
+   "series": 23,
+   "locations": 23,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PK": {
+   "series": 73,
+   "locations": 73,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PL": {
+   "series": 71,
+   "locations": 48,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PR": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PS": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "PT": {
+   "series": 13,
+   "locations": 12,
+   "rm_strict": 1,
+   "rm": 1,
+   "rm_locations": 1
+  },
+  "PY": {
+   "series": 6,
+   "locations": 6,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "RO": {
+   "series": 57,
+   "locations": 43,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "RS": {
+   "series": 12,
+   "locations": 8,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "RW": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SA": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SB": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SE": {
+   "series": 16,
+   "locations": 11,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SG": {
+   "series": 8,
+   "locations": 8,
+   "rm_strict": 0,
+   "rm": 3,
+   "rm_locations": 3
+  },
+  "SI": {
+   "series": 22,
+   "locations": 17,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SJ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SK": {
+   "series": 47,
+   "locations": 25,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SL": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "SN": {
+   "series": 7,
+   "locations": 7,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "TH": {
+   "series": 140,
+   "locations": 120,
+   "rm_strict": 66,
+   "rm": 70,
+   "rm_locations": 54
+  },
+  "TM": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "TR": {
+   "series": 57,
+   "locations": 44,
+   "rm_strict": 39,
+   "rm": 45,
+   "rm_locations": 33
+  },
+  "TW": {
+   "series": 46,
+   "locations": 23,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "TZ": {
+   "series": 1,
+   "locations": 1,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "UG": {
+   "series": 4,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "US": {
+   "series": 1455,
+   "locations": 1207,
+   "rm_strict": 1,
+   "rm": 16,
+   "rm_locations": 16
+  },
+  "UZ": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "VN": {
+   "series": 7,
+   "locations": 5,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "XK": {
+   "series": 8,
+   "locations": 4,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "ZA": {
+   "series": 42,
+   "locations": 27,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  },
+  "ZW": {
+   "series": 2,
+   "locations": 2,
+   "rm_strict": 0,
+   "rm": 0,
+   "rm_locations": 0
+  }
+ }
+}

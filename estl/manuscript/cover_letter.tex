@@ -1,0 +1,43 @@
+\documentclass[11pt]{letter}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{url}
+\signature{Ku Kang\\CBRN Defense Research Institute, Korea Ministry of National Defense\\Seoul, Republic of Korea}
+\address{}
+\begin{document}
+\begin{letter}{The Editors\\Environmental Science \& Technology Letters}
+\opening{Dear Editors,}
+
+We submit the Letter \emph{``Hourly particulate matter records in a global open air-quality archive
+are often 24-hour running means''} by Jin Yoo, Jeongyun Kim, Doo-Hee Lee and Ku Kang.
+
+Open archives that redistribute regulatory monitoring data have become a standard source for model
+evaluation, machine learning and health studies, and their particulate matter records are used as
+hourly concentrations. We show that this is not always what they hold. Using a detector of the
+signature that a 24-h running mean leaves in hourly data, validated on independent reference series
+and against an agency that publishes both quantities, we find that 2.9\% of PM series sampled from 115
+countries in the OpenAQ archive are 24-h running means, and that within four national networks the
+share is 21--68\%. In Canberra the archived values match the agency's 24-h index value
+(r = 0.99995), not its hourly concentration. Treating such series as hourly halves the apparent
+skill of an atmospheric composition model.
+
+We believe the result is time-sensitive and suited to a Letter. The problem is invisible in the
+archive's metadata, it affects analyses that are being published now, and the check we propose takes
+a few lines of code. The message is addressed to the users of open archives and to the platforms
+that build them; it does not depend on any one model or region.
+
+\textbf{Related work.} The finding arose from our evaluation of a reanalysis against one network in
+the United Arab Emirates, whose code and data are archived on Zenodo
+(doi:10.5281/zenodo.24441017) and which has not been published (a manuscript on it is in preparation). That study evaluates one model
+against one network; the present Letter is a global audit of the archive and shares no analysis with
+it. A separate paper by the same authors on PM$_{2.5}$ nowcasting is in press in \emph{Atmospheric
+Environment}.
+
+This manuscript has not been published and is not under consideration elsewhere. All authors have
+approved the submission. Code and derived results are openly available (release v2.1.0, doi:10.5281/zenodo.24440611).
+The authors declare no competing interests.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

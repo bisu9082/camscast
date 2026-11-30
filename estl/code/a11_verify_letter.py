@@ -1,0 +1,45 @@
+"""Rebuild every number quoted in manuscript/letter.tex from results/*.json and check it occurs."""
+import json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, "..", "results")
+J = lambda n: json.load(open(os.path.join(R, n)))
+tex = re.sub(r"\s+", " ", open(os.path.join(H, "..", "manuscript", "letter.tex")).read())
+a2, a3, a4, a5, a7, a9, ef = J("a2_main_15000.json"), J("a3_validation.json")["summary"], J("a4_sanity.json"), J("a5_main.json"), J("a7_groundtruth_act.json"), J("a9_cluster_ci.json"), J("a5_effect_sizes.json")
+cen = J("a8_census_TH_TR_CL_AU_AE.json")["by_cc"]; ci = a9["census"]
+p = lambda x: f"{100*x:.0f}"
+v = a2["validation"]; spec, sens = v["specificity"][0], v["sensitivity"][0]
+m = a9["main"]
+chk = [
+ f"{a2['n_series']:,} PM series at {a2['n_locations']:,} locations in 115 countries",
+ f"sensitivity was {sens[0]:.2f} ({sens[1]:.2f}--{sens[2]:.2f}) and specificity {spec[0]:.2f} ({spec[1]:.2f}--{spec[2]:.2f})",
+ f"(sensitivity {sens[0]:.2f}, specificity {spec[0]:.2f})",
+ f"mean sensitivity of {a3['sens_mean']:.2f} (range {a3['sens_range'][0]:.2f}--{a3['sens_range'][1]:.2f}",
+ f"specificity of {a3['spec_mean']:.2f} ({a3['spec_range'][0]:.2f}--{a3['spec_range'][1]:.2f})",
+ f"from {a4['monotonicity']['1']:.3f} for 1-h to {a4['monotonicity']['24']:.2f} for 24-h trailing means but was {a4['monotonicity']['48']:.2f} for 48-h",
+ f"Of {a4['positive_control']['station_months']} station-months", f"{p(a4['positive_control']['strict'])}\\% were flagged",
+ f"{100*m['rm_strict']['share']:.1f}\\% ({100*min(m['rm_strict']['ci_lo']):.1f}--{100*max(m['rm_strict']['ci_hi']):.1f})",
+ f"{100*m['rm_lenient']['share']:.1f}\\% ({100*min(m['rm_lenient']['ci_lo']):.1f}--{100*max(m['rm_lenient']['ci_hi']):.1f})",
+]
+for cc, name in (("TR", "T\\\"urkiye"), ("TH", "Thailand"), ("CL", "Chile"), ("AU", "Australia")):
+    s = ci[cc]["rm_strict"]
+    chk.append(f"{p(s['share'])}\\% ({p(s['ci'][0])}--{p(s['ci'][1])}) of {s['series']}")
+chk += [f"lenient rule flags {p(ci['CL']['rm_lenient']['share'])}\\%",
+        f"the {cen['TR']['recent_series']} more recent series",
+        f"(r = {a7['Civic_pm25']['r_vs_aqi_basis']:.5f}; {p(a7['Civic_pm25']['share_equal_aqi_basis_0p05'])}\\% of {a7['Civic_pm25']['n_hours']} hours",
+        f"1-h concentration (r = {a7['Civic_pm25']['r_vs_1h']:.2f}",
+        f"(r = {a7['Civic_pm25']['r_aqi_basis_vs_own_24h_mean_of_1h']:.2f})",
+        f"For the {a5['flagged']['n']} flagged series", f"was {a5['flagged']['r_inst_median']:.2f} when compared hour by hour and {a5['flagged']['r_trail_median']:.2f}",
+        f"(difference +{a5['flagged']['delta_mean']:.2f}, {a5['flagged']['delta_ci'][0]:.2f}--{a5['flagged']['delta_ci'][1]:.2f}",
+        f"For {a5['unflagged']['n']} unflagged series the difference was ${a5['unflagged']['delta_mean']:.2f}$ (${a5['unflagged']['delta_ci'][0]:.2f}$ to ${a5['unflagged']['delta_ci'][1]:.2f}$)",
+        f"Cohen's $d$ = {ef['cohens_d_flagged_vs_unflagged']:.2f}", f"in {p(a5['synthetic']['share_understated'])}\\% of them",
+        f"median r {a5['flagged']['r_inst_median']:.2f} instead of {a5['flagged']['r_trail_median']:.2f}"]
+W = J("a12_within_country.json")
+f2 = lambda x: (f"$+$" if x >= 0 else "$-$") + f"{abs(x):.3f}"
+for cc in ("TH", "CL", "TR", "AU"):
+    chk.append(f"{f2(W[cc]['flagged']['delta_mean'])}")
+    chk.append(f"{f2(W[cc]['unflagged']['delta_mean'])}")
+chk.append(f"(pooled $d$ = {W['pooled']['cohens_d']:.2f}, $p < 10^{{-15}}$)")
+assert W["pooled"]["mannwhitney_p"] < 1e-15
+assert ef["mannwhitney_p"] < 1e-20
+bad = [c for c in chk if c not in tex]
+for c in bad: print("MISSING:", c)
+print(len(chk), "phrases,", len(bad), "missing"); sys.exit(1 if bad else 0)

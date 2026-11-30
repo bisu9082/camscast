@@ -1,0 +1,18 @@
+{
+ "cohens_d_flagged_vs_unflagged": 1.3089625374364136,
+ "mannwhitney_p": 4.063789151081002e-21,
+ "shapiro_p": [
+  0.026269712481648978,
+  0.15528939896869887
+ ],
+ "paired_dz_synthetic": 1.7120985352904217,
+ "wilcoxon_synthetic_p": 3.3946738971668974e-47,
+ "flagged_by_cc": {
+  "TH": 56,
+  "TR": 39,
+  "AU": 18,
+  "CL": 12,
+  "US": 1,
+  "PT": 1
+ }
+}

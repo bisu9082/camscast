@@ -1,0 +1,26 @@
+# estl/: global audit of the averaging interval of PM records in the OpenAQ archive
+
+Code and derived results for the Letter "Hourly particulate matter records in a global open
+air-quality archive are often 24-hour running means" (Yoo, Kim, Lee, Kang; submitted to
+Environmental Science & Technology Letters).
+
+All inputs are public and fetched by the scripts (no API key): the OpenAQ archive
+(s3 bucket openaq-data-archive), the ACT Government air-quality open data (Socrata 94a5-zqnn) and
+the CAMS global forecast through the Open-Meteo air-quality API. Raw downloads are not redistributed.
+
+| step | script | output (results/) |
+|---|---|---|
+| samples | code/a1_sample_fetch.py, code/a1b_assemble.py | (data/, not included) |
+| detector, prevalence | code/a2_detect.py | a2_pilot_3000*, a2_main_15000* |
+| calibration, validation | code/a2b_calib.py, code/a3_validate.py | a2b_ref_features.csv, a3_validation.json |
+| sanity checks | code/a4_sanity.py | a4_sanity.json |
+| model comparison | code/a5_impact.py, code/a12_within_country.py | a5_*, a12_* |
+| coordinates of all locations | code/a6_geo_index.py | geo_index_cc.csv |
+| ground truth (ACT) | code/a7_groundtruth_act.py | a7_groundtruth_act.json |
+| census | code/a8_census.py, code/a9_cluster_ci.py | a8_census_*, a9_cluster_ci.json |
+| figures, SI tables | code/a10_figures.py, code/a13_si_tables.py | figures/, manuscript/si_*.tex |
+| number check | code/a11_verify_letter.py | (prints 35 phrases, 0 missing) |
+
+Detector: r24_inc = corr(dx_t, dx_{t-24}) of hourly increments, acf1 = lag-1 autocorrelation;
+strict rule r24_inc <= -0.04 and acf1 >= 0.99; lenient rule <= 0.00 and >= 0.96.
+Requirements: numpy, pandas, scipy, reverse_geocoder, matplotlib.

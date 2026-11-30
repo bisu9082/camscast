@@ -1,0 +1,191 @@
+\documentclass[journal=estlcu,manuscript=letter,layout=traditional]{achemso}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\newcommand*{\ugm}{\ensuremath{\mu\mathrm{g\,m^{-3}}}}
+
+\author{Jin Yoo}
+\affiliation{CBRN Defense Research Institute, Korea Ministry of National Defense, Seoul 06796, Republic of Korea}
+\author{Jeongyun Kim}
+\affiliation{Department of Chemical and Biological Engineering, Seoul National University, Seoul 08826, Republic of Korea}
+\author{Doo-Hee Lee}
+\affiliation{Department of Civil Engineering and Environmental Sciences, Korea Military Academy, Seoul 01805, Republic of Korea}
+\author{Ku Kang}
+\email{bisu9082@gmail.com}
+\affiliation{CBRN Defense Research Institute, Korea Ministry of National Defense, Seoul 06796, Republic of Korea}
+
+\title{Hourly particulate matter records in a global open air-quality archive are often 24-hour running means}
+
+\keywords{OpenAQ, particulate matter, data quality, averaging interval, air quality index, model evaluation}
+
+\begin{document}
+
+\begin{abstract}
+Open archives that redistribute regulatory air-quality data are now a standard input for model
+evaluation, machine learning and health studies, and their particulate matter (PM) records are
+treated as hourly concentrations. We tested this assumption across the OpenAQ archive with a
+detector of the signature that a 24-h running mean leaves in hourly data. Validated on independent
+reference series (sensitivity 0.94, specificity 0.99) and against an agency that publishes both quantities,
+the detector found that 2.9\% of 4,862 randomly sampled PM series from 115 countries are 24-h
+running means, concentrated in national networks: 68\% of series in T\"urkiye, 40\% in Thailand,
+37\% in Chile and 21\% in Australia. In Canberra the archived values matched the agency's
+24-h air-quality-index value (r = 0.99995), not its 1-h concentration (r = 0.35). Compared with
+a model at the same hour, such series halve the apparent skill (median r 0.22 instead of 0.43).
+Users of open archives should test the averaging interval before using PM records as hourly data.
+\end{abstract}
+
+\section{Introduction}
+
+Open platforms that collect and redistribute measurements from government monitoring networks
+have made ground-based air-quality data available worldwide \cite{rosales2025}. Their records feed
+global analyses of pollution change \cite{venter2020}, reconstructions of monitoring datasets
+\cite{tan2022openaq}, nowcasting benchmarks in data-sparse regions \cite{kim2026nowcast},
+machine-learning models whose evaluation depends on what the target values
+represent \cite{tang2024ml}, and the evaluation of atmospheric composition models such as the
+Copernicus Atmosphere Monitoring Service (CAMS) \cite{inness2019}. Users treat the records as
+concentrations at the time stamp they carry. For particulate matter (PM), that is not always
+what agencies publish in real time. Many air-quality indices are computed from 24-h averages, and
+an agency's live feed may carry the index-basis average updated every hour rather than the 1-h
+concentration \cite{qldcategories,thaipbs2025,sooktawee2023}. A model value and an observation are
+comparable only if they are averaged over the same interval \cite{schutgens2017}, so a running
+mean taken for an hourly value changes any comparison that depends on timing.
+
+We found this problem by chance. The PM$_{10}$ records that the OpenAQ archive holds for the
+regulatory network of Abu Dhabi are 24-h running means; treated as hourly values they understated
+the correlation with the CAMS reanalysis and produced an apparent benefit of statistical
+correction \cite{camscast2026}. Here we ask how common the problem is across the global archive,
+whether a detector can find it from the data alone, and what it does to a model evaluation.
+
+\section{Materials and Methods}
+
+\textbf{Archive and samples.} The public OpenAQ archive holds daily files per location
+\cite{openaqarchive}; on 30 November 2026 it listed 56,600 locations. We drew a pilot sample of
+3,000 locations (used only to set the detector thresholds) and an independent sample of 15,000
+other locations, and took for each the latest month with data. PM$_{2.5}$ and PM$_{10}$ series
+with at least 60\% of 20 days of hourly values were kept. Locations reporting a gaseous pollutant
+in the same month were treated as multi-pollutant stations, a proxy for regulatory monitors.
+Countries were assigned from coordinates. For T\"urkiye, Thailand, Chile, Australia and the
+United Arab Emirates every archive location was analysed (census), using an index of the
+coordinates of all locations.
+
+\textbf{Detector.} For a trailing 24-h mean $x$ of hourly values $h$, the hourly increment is
+$x_t - x_{t-1} = (h_t - h_{t-24})/24$. Increments are therefore negatively correlated with the
+increments 24 h earlier, whereas hourly concentrations with a diurnal cycle give a positive
+correlation; running means are also smooth. A series is classed as a running mean when the
+lag-24 correlation of increments is at most $-0.04$ and the lag-1 autocorrelation at least 0.99
+(strict rule; a lenient rule, $0.00$ and $0.96$, is reported as sensitivity). The thresholds were
+chosen by Youden's index on half of the pilot reference series and tested on the other half, over
+ten random splits. Reference series were PM series of multi-pollutant stations in the United
+States and Europe, taken as hourly, and the same series after a 24-h trailing mean was applied.
+A first rule fixed before the pilot ($-0.25$ and $0.95$) had a sensitivity of 0.42 and was
+replaced (Supporting Information).
+
+\textbf{Ground truth.} The Australian Capital Territory publishes for each station and hour both
+the 1-h PM concentration and the value on which its air-quality index is based \cite{actdata}. We
+compared the archived series of the Civic station for September 2026 with both.
+
+\textbf{Effect on a model evaluation.} Each series flagged by the strict rule, and 300 randomly
+chosen unflagged multi-pollutant series, were compared with the CAMS global forecast at the same
+location and month \cite{openmeteo}, as the correlation with the model value at the same hour and
+with the model's 24-h trailing mean. Confidence intervals are 95\% bootstrap intervals with
+10,000 resamples; for shares, locations were resampled.
+
+\section{Results and Discussion}
+
+\textbf{The detector separates running means from hourly values.} On held-out reference series
+the detector had a mean sensitivity of 0.99 (range 0.98--1.00 over ten splits) and specificity
+of 1.00 (0.99--1.00). On the 1,110 reference series of the independent sample, sensitivity was
+0.94 (0.92--0.95) and specificity 0.99 (0.98--0.99). It flagged none of the series whose time order
+was shuffled. Its response is specific to 24-h windows: the share flagged rose from 0.004 for 1-h
+to 0.94 for 24-h trailing means but was 0.05 for 48-h means, so the shares reported below are
+lower bounds for running means of any length. Of 136 station-months of the Abu Dhabi network,
+whose archive is known to hold running means, 74\% were flagged.
+
+\textbf{Running means are rare overall but systematic within national networks.} In the
+independent sample (4,862 PM series at 3,695 locations in 115 countries), 2.9\% (2.3--3.5) of
+series were 24-h running means under the strict rule and 4.3\% (3.7--5.1) under the lenient
+rule. Of the 139 strictly flagged series, 135 were in four countries. The census of every archive
+location in these countries confirmed the pattern (Figure~1): 68\% (60--75) of 197 PM series in
+T\"urkiye, 40\% (36--45) of 547 in Thailand, 37\% (30--45) of 198 in Chile and 21\% (16--27) of
+387 in Australia. In the United States, 1 of 1,455 series was flagged. In T\"urkiye the flagged
+series date from 2023; the 18 more recent series in the archive were not flagged. In Chile the
+lenient rule flags 81\% of series, which suggests smoothing that the 24-h signature captures only
+in part.
+
+\textbf{An agency's hourly data confirm what the archive holds.} For the Civic station in
+Canberra, the archived PM$_{2.5}$ series agreed with the agency's index-basis value (r = 0.99995;
+97\% of 696 hours within 0.05~\ugm{}) and not with its 1-h concentration (r = 0.35;
+Figure~2a). The index-basis value is itself the 24-h mean of the 1-h concentrations (r = 0.97).
+The agency publishes both quantities; the archive carries the averaged one. Documentation from the
+other countries points the same way: the headline PM$_{2.5}$ value of Thailand's national
+application is a 24-h average updated every hour \cite{thaipbs2025,sooktawee2023}, and the
+Queensland index uses 24-h averages for the most recent period \cite{qldcategories}.
+
+\textbf{The averaging interval halves the apparent skill of a model.} For the 127 flagged series
+with a model match, the median correlation with CAMS was 0.22 when compared hour by hour and 0.43
+when the model was averaged alike (difference +0.16, 0.13--0.19; Figure~2b). For 298 unflagged
+series the difference was $-0.02$ ($-0.04$ to $-0.01$), and the difference between the two groups
+was large (Cohen's $d$ = 1.31; Mann--Whitney $p < 10^{-20}$). Because the flagged series come mostly from four countries, we repeated the comparison within
+each of them (up to 60 series per group). The difference was $+$0.303 for flagged against $+$0.003
+for unflagged series in Thailand, $+$0.136 against $-$0.004 in Chile and $+$0.076 against $+$0.019 in
+T\"urkiye; in Australia, where the model correlated weakly with all series, it was $-$0.001 against
+$-$0.045 (pooled $d$ = 0.89, $p < 10^{-15}$). This result does not depend on the detector's features
+and confirms the classification from an independent signal wherever the model has skill. Applying a 24-h
+running mean to the unflagged series reproduces the effect: in 93\% of them the hour-by-hour
+correlation then understates the correlation of matched averages.
+
+\textbf{Implications.} A model, a statistical correction or a machine-learning predictor evaluated
+against these series is judged against a quantity it does not predict. The error is invisible in
+the archive's metadata, concentrated in whole national networks, and present in the countries
+where open data are often the only practical source. Three checks follow. Users of archived PM
+data should test each series for the running-mean signature, which takes a few lines of code;
+analyses that combine networks should report the averaging interval by country. Platforms that
+redistribute regulatory data should record the averaging period that the source applies. Where an
+agency publishes both quantities, as in Canberra, the 1-h concentration should be ingested.
+Studies that use archived PM series as daily exposure would be affected less than those that rely
+on timing, such as lag structures or hourly peaks; we did not test this.
+
+\textbf{Limitations.} Regulatory status was inferred from co-reported gases; one month per location
+was analysed; the detector targets 24-h trailing windows; the model comparison used the CAMS
+forecast rather than a reanalysis; for T\"urkiye and Chile no agency data or documentation could
+be obtained to confirm the averaging (the Chilean national portal refused automated access).
+Coordinates of 4,419 archive locations repeat the latitude in the longitude field and could not be
+assigned to a country.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{Fig1_map_shares}
+\caption{(a) Archive locations (grey) and locations with at least one PM series classed as a 24-h
+running mean (red; strict rule, random sample and census). (b) Share of PM series that are 24-h
+running means in the census of four countries and in the random sample of 115 countries; bars are
+95\% location-bootstrap intervals.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{Fig2_groundtruth_impact}
+\caption{(a) Archived PM$_{2.5}$ at Civic, Canberra, against the agency's 1-h concentration and its
+24-h index-basis value, 8--15 September 2026. (b) Change in correlation with the CAMS global forecast
+when the model is averaged over the 24 h preceding each time stamp, for series classed as running
+means and for other multi-pollutant series.}
+\end{figure}
+
+\begin{acknowledgement}
+We thank OpenAQ for maintaining the public archive, the ACT Government for its open air-quality
+data, and Open-Meteo for access to CAMS forecasts. During the preparation of this work the authors
+used Claude (Anthropic) to assist with code, analysis scripts and drafting; all data were obtained
+from the cited public sources, every number was checked against the result files, and the authors
+take full responsibility for the content.
+\end{acknowledgement}
+
+\begin{suppinfo}
+Detector development and the replaced first rule; validation by split and seed; sanity checks;
+census tables by country and year; ground-truth comparison for PM$_{10}$; list of flagged
+locations (PDF). Code and derived results: release v2.1.0 of the camscast repository, archived at Zenodo (\url{https://doi.org/10.5281/zenodo.24440611}), folder \texttt{estl/}.
+\end{suppinfo}
+
+\bibliography{refs_estl}
+
+\end{document}

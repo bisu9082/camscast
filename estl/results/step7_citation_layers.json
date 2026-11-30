@@ -1,0 +1,348 @@
+[
+ {
+  "key": "rosales2025",
+  "title": "{Open Air Quality Data Platforms for Environmental Health Research and Action}",
+  "year": "2025",
+  "doi": "10.1007/s40572-025-00487-6",
+  "first_author": "rosales",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Open Air Quality Data Platforms for Environmental Health Research and Action",
+   "title_sim": 1.0,
+   "first_author": "rosales",
+   "first_author_match": true,
+   "years": [
+    2025
+   ],
+   "year_match": true,
+   "container": "Current Environmental Health Reports"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2025,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "schutgens2016",
+  "title": "{Will a perfect model agree with perfect observations? {T}he impact of spatial sampling}",
+  "year": "2016",
+  "doi": "10.5194/acp-16-6335-2016",
+  "first_author": "schutgens",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Will a perfect model agree with perfect observations? The impact of spatial sampling",
+   "title_sim": 1.0,
+   "first_author": "schutgens",
+   "first_author_match": true,
+   "years": [
+    2016
+   ],
+   "year_match": true,
+   "container": "Atmospheric Chemistry and Physics"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2016,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "schutgens2017",
+  "title": "{On the spatio-temporal representativeness of observations}",
+  "year": "2017",
+  "doi": "10.5194/acp-17-9761-2017",
+  "first_author": "schutgens",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "On the spatio-temporal representativeness of observations",
+   "title_sim": 1.0,
+   "first_author": "schutgens",
+   "first_author_match": true,
+   "years": [
+    2017
+   ],
+   "year_match": true,
+   "container": "Atmospheric Chemistry and Physics"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2017,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "tang2024ml",
+  "title": "{A review of machine learning for modeling air quality: Overlooked but important issues}",
+  "year": "2024",
+  "doi": "10.1016/j.atmosres.2024.107261",
+  "first_author": "tang",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "A review of machine learning for modeling air quality: Overlooked but important issues",
+   "title_sim": 1.0,
+   "first_author": "tang",
+   "first_author_match": true,
+   "years": [
+    2024
+   ],
+   "year_match": true,
+   "container": "Atmospheric Research"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2024,
+   "has_abstract": false
+  }
+ },
+ {
+  "key": "inness2019",
+  "title": "{The {CAMS} reanalysis of atmospheric composition}",
+  "year": "2019",
+  "doi": "10.5194/acp-19-3515-2019",
+  "first_author": "inness",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "The CAMS reanalysis of atmospheric composition",
+   "title_sim": 1.0,
+   "first_author": "inness",
+   "first_author_match": true,
+   "years": [
+    2019
+   ],
+   "year_match": true,
+   "container": "Atmospheric Chemistry and Physics"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2018,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "flemming2015",
+  "title": "{Tropospheric chemistry in the Integrated Forecasting System of {ECMWF}}",
+  "year": "2015",
+  "doi": "10.5194/gmd-8-975-2015",
+  "first_author": "flemming",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Tropospheric chemistry in the Integrated Forecasting  System of ECMWF",
+   "title_sim": 1.0,
+   "first_author": "flemming",
+   "first_author_match": true,
+   "years": [
+    2015
+   ],
+   "year_match": true,
+   "container": "Geoscientific Model Development"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2014,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "morcrette2009",
+  "title": "{Aerosol analysis and forecast in the European Centre for Medium‐Range Weather Forecasts Integrated Forecast System: Forward modeling}",
+  "year": "2009",
+  "doi": "10.1029/2008JD011235",
+  "first_author": "morcrette",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Aerosol analysis and forecast in the European Centre for Medium‐Range Weather Forecasts Integrated Forecast System: Forward modeling",
+   "title_sim": 1.0,
+   "first_author": "morcrette",
+   "first_author_match": true,
+   "years": [
+    2009
+   ],
+   "year_match": true,
+   "container": "Journal of Geophysical Research: Atmospheres"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 0.996,
+   "year": 2009,
+   "has_abstract": false
+  }
+ },
+ {
+  "key": "venter2020",
+  "title": "{COVID}-19 lockdowns cause global air pollution declines",
+  "year": "2020",
+  "doi": "10.1073/pnas.2006853117",
+  "first_author": "venter",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "COVID-19 lockdowns cause global air pollution declines",
+   "title_sim": 1.0,
+   "first_author": "venter",
+   "first_author_match": true,
+   "years": [
+    2020
+   ],
+   "year_match": true,
+   "container": "Proceedings of the National Academy of Sciences"
+  },
+  "s2": {
+   "found": false,
+   "error": "ERROR: HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "key": "tan2022openaq",
+  "title": "Reconstructing global {PM}$_{2.5}$ monitoring dataset from {OpenAQ} using a two-step spatio-temporal model based on {SES-IDW} and {LSTM}",
+  "year": "2022",
+  "doi": "10.1088/1748-9326/ac52c9",
+  "first_author": "tan",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Reconstructing global PM<sub>2.5</sub> monitoring dataset from OpenAQ using a two-step spatio-temporal model based on SES-IDW and LSTM",
+   "title_sim": 0.965,
+   "first_author": "tan",
+   "first_author_match": true,
+   "years": [
+    2022
+   ],
+   "year_match": true,
+   "container": "Environmental Research Letters"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2022,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "sooktawee2023",
+  "title": "Assessment of 24-h moving average {PM}$_{2.5}$ concentrations in {Bangkok}, {Thailand} against {WHO} guidelines",
+  "year": "2023",
+  "doi": "10.1186/s42834-023-00165-y",
+  "first_author": "sooktawee",
+  "crossref": {
+   "found": true,
+   "registry": "Crossref",
+   "title": "Assessment of 24-h moving average PM2.5 concentrations in Bangkok, Thailand against WHO guidelines",
+   "title_sim": 1.0,
+   "first_author": "sooktawee",
+   "first_author_match": true,
+   "years": [
+    2023
+   ],
+   "year_match": true,
+   "container": "Sustainable Environment Research"
+  },
+  "s2": {
+   "found": true,
+   "title_sim": 1.0,
+   "year": 2023,
+   "has_abstract": true
+  }
+ },
+ {
+  "key": "camscast2026",
+  "title": "camscast: code, processed records and results for the evaluation of {CAMS} reanalysis {PM}$_{10}$ against the {Abu Dhabi} regulatory monitoring network, version 2.0.0",
+  "year": "2026",
+  "doi": "10.5281/zenodo.24441017",
+  "first_author": "yoo",
+  "crossref": {
+   "found": true,
+   "registry": "DataCite",
+   "title": "camscast: code, processed records and results for the evaluation of CAMS reanalysis PM10 against the Abu Dhabi regulatory monitoring network",
+   "title_sim": 0.952,
+   "years": [
+    2026
+   ],
+   "year_match": true,
+   "first_author_match": true
+  },
+  "s2": {
+   "found": false,
+   "error": "ERROR: HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "key": "kim2026nowcast",
+  "title": "Meteorological covariates can mislead zero-shot {PM}$_{2.5}$ nowcasting during {Gulf} dust extremes: an observation-validated benchmark",
+  "year": "2026",
+  "doi": "",
+  "first_author": "kim",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ },
+ {
+  "key": "openaqarchive",
+  "title": "{OpenAQ} data archive (public {AWS} {S3} bucket openaq-data-archive)",
+  "year": "2026",
+  "doi": "",
+  "first_author": "openaq",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ },
+ {
+  "key": "actdata",
+  "title": "Air Quality Monitoring Data (dataset 94a5-zqnn)",
+  "year": "2026",
+  "doi": "",
+  "first_author": "government",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ },
+ {
+  "key": "qldcategories",
+  "title": "Air quality categories",
+  "year": "2026",
+  "doi": "",
+  "first_author": "government",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ },
+ {
+  "key": "thaipbs2025",
+  "title": "Understanding the difference between {AQI} and {PM}$_{2.5}$ values (in {Thai}); statement of the Air Pollution Communication Centre, Pollution Control Department",
+  "year": "2025",
+  "doi": "",
+  "first_author": "pbs",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ },
+ {
+  "key": "openmeteo",
+  "title": "Air Quality {API} (domain cams\\_global)",
+  "year": "2026",
+  "doi": "",
+  "first_author": "open meteo",
+  "crossref": {
+   "found": false,
+   "error": "no DOI"
+  }
+ }
+]

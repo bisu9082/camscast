@@ -1,0 +1,28 @@
+\begin{tabular}{lr}
+\toprule
+Trailing-mean window applied to reference series & Share flagged (lenient) \\
+\midrule
+1 h & 0.004 \\
+3 h & 0.076 \\
+6 h & 0.101 \\
+12 h & 0.265 \\
+18 h & 0.349 \\
+24 h & 0.937 \\
+48 h & 0.055 \\
+\midrule
+Time order shuffled (10 seeds), strict / lenient & 0.000 / 0.000 \\
+\midrule
+Cross-condition (rule, subset) & Sensitivity / specificity (n) \\
+\midrule
+strict, US & 0.967 / 1.000 (60) \\
+strict, EU & 0.916 / 1.000 (178) \\
+strict, pm25 & 0.922 / 1.000 (116) \\
+strict, pm10 & 0.934 / 1.000 (122) \\
+lenient, US & 0.967 / 0.983 (60) \\
+lenient, EU & 0.927 / 1.000 (178) \\
+lenient, pm25 & 0.931 / 0.991 (116) \\
+lenient, pm10 & 0.943 / 1.000 (122) \\
+\midrule
+Positive control: Abu Dhabi, 19 stations, 136 station-months, strict / lenient & 0.743 / 0.838 \\
+\bottomrule
+\end{tabular}
