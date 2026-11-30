@@ -44,6 +44,16 @@ chk += [f"lenient rule flags {p(ci['CL']['rm_lenient']['share'])}\\%",
         f"median r {a5['flagged']['r_inst_median']:.2f} instead of {a5['flagged']['r_trail_median']:.2f}"]
 S = pd.read_csv(os.path.join(R, "a8_census_TH_TR_CL_AU_AE_series.csv")); S = S[S.month.str[:4] == "2026"].groupby("cc").rm_strict.mean()
 chk.append(f"{p(S['TH'])}\\% were flagged in Thailand, {p(S['CL'])}\\% in Chile and {p(S['AU'])}\\%")
+WS, AU = J("a23_window_summary.json"), J("a22_au_states.json")
+chk += [f"rules for 8- and 12-h\nwindows flagged {100*WS['8']['observed_share']:.1f}\\% and {100*WS['12']['observed_share']:.1f}\\%".replace("\n", " "),
+        f"{WS['48']['overlap_with_24h_strict']} of the {WS['48']['flagged']} series flagged as 48-h means",
+        f"Queensland ({AU['Queensland']['strict']} of {AU['Queensland']['series']} series)",
+        f"Australian Capital Territory ({AU['Australian Capital Territory']['strict']} of {AU['Australian Capital Territory']['series']})",
+        f"(0 of {sum(v['series'] for k, v in AU.items() if v['strict'] == 0)})"]
+assert sum(v["strict"] for v in AU.values()) == round(ci["AU"]["rm_strict"]["share"] * ci["AU"]["rm_strict"]["series"])
+CA = J("a21_window_scan.json")["calibration"]; se = [CA[w]["sens_mean"] for w in ("8", "12", "24", "48")]; sp = [CA[w]["spec_mean"] for w in ("8", "12", "24", "48")]
+chk += [f"(held-out sensitivity {min(se):.2f}--{max(se):.2f}, specificity\n{min(sp):.2f}--{max(sp):.2f})".replace("\n", " "),
+        f"(specificity {CA['3']['spec_mean']:.2f} and {CA['6']['spec_mean']:.2f})"]
 W = J("a12_within_country.json")
 f2 = lambda x: (f"$+$" if x >= 0 else "$-$") + f"{abs(x):.3f}"
 for cc in ("TH", "CL", "TR", "AU"):

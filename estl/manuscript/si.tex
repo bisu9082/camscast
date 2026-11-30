@@ -15,7 +15,7 @@ Jin Yoo, Jeongyun Kim, Doo-Hee Lee, Ku Kang
 \end{center}
 
 \noindent Every value in this document is produced by the scripts named in each section from public
-data (code and derived results: camscast release v2.1.1, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 4. Tables: S1--S7. A separate
+data (code and derived results: camscast release v2.1.2, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 5. Tables: S1--S9. A separate
 file, \texttt{SI\_flagged\_series.csv}, lists every series classed as a 24-h running mean (516 series
 at 372 locations; random sample and census).
 
@@ -34,7 +34,7 @@ not plotted and may be missing from the country census. The daily files of archi
 Santiago, Chile) also contain records labelled with location 326685, which has no folder of its own in
 the archive. Its PM$_{2.5}$ and PM$_{10}$ series are both flagged and listed in
 \texttt{SI\_flagged\_series.csv}, but because countries were assigned through the coordinate index by
-location number they are not counted in the census of Chile (Table~S4; including them gives 38.0\%
+location number they are not counted in the census of Chile (Table~\ref{tab:census}; including them gives 38.0\%
 instead of 37.4\%) and are not drawn in Figure~1a (371 of 372 flagged locations shown).
 
 \section{Detector and its validation}
@@ -56,12 +56,12 @@ synthetic values when 24 of 24 hours were required. The synthetic mean was recom
 States and Europe (presumed hourly), each paired with its 24-h trailing mean. For each of ten seeds the
 pairs were split in half, thresholds were chosen on one half by Youden's index over a grid
 (r24\_inc from $-0.40$ to 0.00 in steps of 0.02; acf1 from 0.90 to 0.99 in steps of 0.01) and the
-other half was used for testing (Table~S1). The strictest and most lenient chosen thresholds define the
+other half was used for testing (Table~\ref{tab:split}). The strictest and most lenient chosen thresholds define the
 two rules used: strict ($-0.04$, 0.99) and lenient (0.00, 0.96).
 
 \begin{table}[h]\centering\small
 \caption{Split-half calibration on the pilot reference set: thresholds chosen on one half and
-performance on the other (95\% intervals from 10,000 bootstrap resamples).}
+performance on the other (95\% intervals from 10,000 bootstrap resamples).}\label{tab:split}
 \resizebox{\textwidth}{!}{\input{si_split}}
 \end{table}
 
@@ -78,7 +78,7 @@ series (\texttt{a18\_corrected\_prevalence.py}). Most of the difference between 
 therefore explained by the lower specificity of the lenient rule. The correction assumes that the
 rates measured on networks in the United States and Europe hold elsewhere.
 
-\textbf{Sanity checks} (\texttt{a4\_sanity.py}, Table~S2). (1) Window length: the share flagged rises
+\textbf{Sanity checks} (\texttt{a4\_sanity.py}, Table~\ref{tab:sanity}). (1) Window length: the share flagged rises
 with the length of the trailing mean up to 24~h and falls for 48~h; the detector is specific to 24-h
 windows, so the shares in the main text are lower bounds for running means of any length. (2) Series
 with their time order shuffled are never flagged. (3) Sensitivity and specificity are similar for the
@@ -90,22 +90,56 @@ other 13 have a negative r24\_inc (median $-0.47$) but a lag-1 autocorrelation j
 (median 0.988).
 
 \begin{table}[h]\centering\small
-\caption{Sanity checks of the detector.}
+\caption{Sanity checks of the detector.}\label{tab:sanity}
 \input{si_sanity}
+\end{table}
+
+\textbf{Window-length scan} (\texttt{a21\_window\_scan.py}, \texttt{a23\_window\_summary.py}, Table~\ref{tab:window}).
+For a trailing mean of $w$ hours, increments are negatively correlated at lag $w$. For every series we
+computed $r_k = \mathrm{corr}(\Delta x_t, \Delta x_{t-k})$ for $k = 2$--48 and acf1. The 1,024 reference
+series for which trailing means of all six windows (3, 6, 8, 12, 24, 48~h; at least 75\% of hours) could
+be computed served as negatives, and their $w$-hour means as positives. For each window, thresholds
+($r_w \le a$, acf1 $\ge b$) were chosen by Youden's index on half of the series and tested on the other
+half over ten splits; the strictest thresholds over the splits were then applied to the random sample.
+Running means of 8--48~h are recognized; those of 3~h are not, and the 6-h rule has a false-positive
+rate (2.8\%) above its observed flag rate. For 8 and 12~h the flag rates exceed the expected false
+positives by 0.2 and 0.15 percentage points and the flags are spread across countries (largest single
+country 28\% and 33\% of flags). The 48-h rule also responds to 24-h means (39\% of synthetic 24-h means
+are flagged), and 51 of its 53 flags are series already classed as 24-h means; the remaining two are the
+only candidates for longer windows. The 24-h rule recalibrated in this scan gives a corrected share of
+2.90\%, consistent with the main estimate.
+
+\begin{table}[h]\centering\small
+\caption{Window-length scan. Thresholds $a$/$b$ (strictest over ten splits); held-out sensitivity and
+specificity (mean of ten splits); share of synthetic means whose most negative $r_k$ lies within 1~h of
+the window; flags in the random sample of 4,860 series with a complete lag profile; expected
+false-positive share ($1-$specificity on all reference series); Rogan--Gladen corrected share; flags also
+classed as 24-h means by the strict rule; country with the most flags.}\label{tab:window}
+\resizebox{\textwidth}{!}{\input{si_window}}
 \end{table}
 
 \section{Prevalence and census}
 \begin{table}[h]\centering\small
 \caption{Share (\%) of PM series classed as 24-h running means in the main random sample (95\%
-intervals; series bootstrap unless stated).}
+intervals; series bootstrap unless stated).}\label{tab:prev}
 \resizebox{\textwidth}{!}{\input{si_prevalence}}
 \end{table}
 
 \begin{table}[h]\centering\small
 \caption{Census of every archive location in five countries (latest month per location; 95\%
 location-bootstrap intervals). $^a$The archive of the 19 Abu Dhabi monitors ends in May 2024 with
-fewer than 20 days, so they do not enter the census; the UAE series analysed are other locations.}
+fewer than 20 days, so they do not enter the census; the UAE series analysed are other locations.}\label{tab:census}
 \resizebox{\textwidth}{!}{\input{si_census}}
+\end{table}
+
+\textbf{Australia by jurisdiction} (\texttt{a22\_au\_states.py}, Table~\ref{tab:au}). Each Australian state and
+territory runs its own monitoring network. All 82 flagged Australian series come from Queensland and the
+Australian Capital Territory, the two agencies whose index documentation or data show 24-h averaging
+(main text); none of the 283 series of the other six jurisdictions is flagged.
+
+\begin{table}[h]\centering\small
+\caption{Census of Australia by state or territory (strict rule; latest month per location).}\label{tab:au}
+\input{si_austates}
 \end{table}
 
 \section{Ground truth in the Australian Capital Territory}
@@ -113,14 +147,14 @@ The ACT Government publishes for each station and hour the 1-h concentration (\t
 \texttt{pm10\_1\_hr}) and the value used for its air-quality index (\texttt{pm2\_5}, \texttt{pm10})
 (\texttt{a7\_groundtruth\_act.py}). The archived series of the Civic station (OpenAQ location 9466)
 for September 2026 matches the index-basis value, which is itself the 24-h mean of the 1-h values
-(r = 0.97 for PM$_{2.5}$, 0.9995 for PM$_{10}$), and not the 1-h concentration (Table~S5). For
+(r = 0.97 for PM$_{2.5}$, 0.9995 for PM$_{10}$), and not the 1-h concentration (Table~\ref{tab:act}). For
 T\"urkiye and Chile no comparison was possible: the Chilean national portal (SINCA) returned HTTP 403
 from both our cloud environment and a desktop computer, and the Turkish national portal could not be
 reached.
 
 \begin{table}[h]\centering\small
 \caption{Archived series of Civic, Canberra, against the agency's two published quantities
-(MAD: median absolute difference, \ugm{}).}
+(MAD: median absolute difference, \ugm{}).}\label{tab:act}
 \resizebox{\textwidth}{!}{\input{si_act}}
 \end{table}
 
@@ -138,7 +172,7 @@ raises 24 consecutive values of the running mean. The correlation between the 1-
 archive peaked at a lag of 7~h for PM$_{2.5}$ and 9~h for PM$_{10}$.
 
 \begin{table}[h]\centering\small
-\caption{Peaks and timing of 24-h running means.}
+\caption{Peaks and timing of 24-h running means.}\label{tab:peaks}
 \begin{tabular}{lrr}
 \toprule
 Quantity & Reference series (n = 1,108) & Civic PM$_{2.5}$ (archive / 1-h) \\
@@ -161,7 +195,7 @@ Shapiro--Wilk $p$ = 0.03); within the four countries, pooled $d$ = 0.89 ($p = 3\
 
 \begin{table}[h]\centering\small
 \caption{Correlation with the CAMS global forecast at the same hour and after 24-h averaging of the
-model.}
+model.}\label{tab:impact}
 \resizebox{\textwidth}{!}{\input{si_impact}}
 \end{table}
 
@@ -172,7 +206,8 @@ Scripts (Python 3; numpy, pandas, scipy, reverse\_geocoder): \texttt{a1\_sample\
 \texttt{a7\_groundtruth\_act.py}, \texttt{a8\_census.py}, \texttt{a9\_cluster\_ci.py},
 \texttt{a10\_figures.py}, \texttt{a11\_verify\_letter.py}, \texttt{a12\_within\_country.py},
 \texttt{a13\_si\_tables.py}, \texttt{a17\_validation\_by\_rule.py},
-\texttt{a18\_corrected\_prevalence.py}, \texttt{a19\_exposure\_relevance.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
+\texttt{a18\_corrected\_prevalence.py}, \texttt{a19\_exposure\_relevance.py},
+\texttt{a21\_window\_scan.py}, \texttt{a22\_au\_states.py}, \texttt{a23\_window\_summary.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
 from the result files. To test a series of one's own, compute r24\_inc and acf1 as above and apply the
 strict rule.
 \end{document}

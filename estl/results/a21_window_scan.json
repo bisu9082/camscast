@@ -1,0 +1,719 @@
+{
+ "n_reference": 1024,
+ "windows": [
+  3,
+  6,
+  8,
+  12,
+  24,
+  48
+ ],
+ "calibration": {
+  "3": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": -0.08,
+     "b": 0.89,
+     "sensitivity": 0.64453125,
+     "specificity": 0.86328125
+    },
+    {
+     "seed": 1,
+     "a": -0.1,
+     "b": 0.85,
+     "sensitivity": 0.623046875,
+     "specificity": 0.8671875
+    },
+    {
+     "seed": 2,
+     "a": -0.1,
+     "b": 0.86,
+     "sensitivity": 0.634765625,
+     "specificity": 0.8671875
+    },
+    {
+     "seed": 3,
+     "a": -0.08,
+     "b": 0.89,
+     "sensitivity": 0.6640625,
+     "specificity": 0.849609375
+    },
+    {
+     "seed": 4,
+     "a": -0.08,
+     "b": 0.89,
+     "sensitivity": 0.6484375,
+     "specificity": 0.87109375
+    },
+    {
+     "seed": 5,
+     "a": -0.08,
+     "b": 0.9,
+     "sensitivity": 0.626953125,
+     "specificity": 0.869140625
+    },
+    {
+     "seed": 6,
+     "a": 0.1,
+     "b": 0.95,
+     "sensitivity": 0.634765625,
+     "specificity": 0.841796875
+    },
+    {
+     "seed": 7,
+     "a": -0.12,
+     "b": 0.81,
+     "sensitivity": 0.609375,
+     "specificity": 0.892578125
+    },
+    {
+     "seed": 8,
+     "a": -0.08,
+     "b": 0.9,
+     "sensitivity": 0.626953125,
+     "specificity": 0.8671875
+    },
+    {
+     "seed": 9,
+     "a": -0.1,
+     "b": 0.82,
+     "sensitivity": 0.65234375,
+     "specificity": 0.865234375
+    }
+   ],
+   "strict": {
+    "a": -0.12,
+    "b": 0.95
+   },
+   "sens_mean": 0.6365234375,
+   "spec_mean": 0.8654296875,
+   "sens_strict_all": 0.310546875,
+   "spec_strict_all": 0.98828125,
+   "argmin_within_1h": 0.4619140625,
+   "argmin_median": 5.0,
+   "flagged_by_other_windows": {
+    "6": 0.3759765625,
+    "8": 0.162109375,
+    "12": 0.0546875,
+    "24": 0.0205078125,
+    "48": 0.0009765625
+   }
+  },
+  "6": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.91015625,
+     "specificity": 0.95703125
+    },
+    {
+     "seed": 1,
+     "a": -0.14,
+     "b": 0.92,
+     "sensitivity": 0.919921875,
+     "specificity": 0.9375
+    },
+    {
+     "seed": 2,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.9140625,
+     "specificity": 0.95703125
+    },
+    {
+     "seed": 3,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.890625,
+     "specificity": 0.95703125
+    },
+    {
+     "seed": 4,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.90625,
+     "specificity": 0.955078125
+    },
+    {
+     "seed": 5,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.91015625,
+     "specificity": 0.9765625
+    },
+    {
+     "seed": 6,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.908203125,
+     "specificity": 0.962890625
+    },
+    {
+     "seed": 7,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.919921875,
+     "specificity": 0.966796875
+    },
+    {
+     "seed": 8,
+     "a": -0.08,
+     "b": 0.95,
+     "sensitivity": 0.931640625,
+     "specificity": 0.9296875
+    },
+    {
+     "seed": 9,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.8984375,
+     "specificity": 0.962890625
+    }
+   ],
+   "strict": {
+    "a": -0.14,
+    "b": 0.95
+   },
+   "sens_mean": 0.9109375,
+   "spec_mean": 0.95625,
+   "sens_strict_all": 0.884765625,
+   "spec_strict_all": 0.9716796875,
+   "argmin_within_1h": 0.7509765625,
+   "argmin_median": 6.0,
+   "flagged_by_other_windows": {
+    "3": 0.0,
+    "8": 0.681640625,
+    "12": 0.25390625,
+    "24": 0.076171875,
+    "48": 0.005859375
+   }
+  },
+  "8": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.947265625,
+     "specificity": 0.98828125
+    },
+    {
+     "seed": 1,
+     "a": -0.14,
+     "b": 0.94,
+     "sensitivity": 0.955078125,
+     "specificity": 0.98828125
+    },
+    {
+     "seed": 2,
+     "a": -0.14,
+     "b": 0.95,
+     "sensitivity": 0.951171875,
+     "specificity": 0.98046875
+    },
+    {
+     "seed": 3,
+     "a": -0.16,
+     "b": 0.93,
+     "sensitivity": 0.9375,
+     "specificity": 0.984375
+    },
+    {
+     "seed": 4,
+     "a": -0.12,
+     "b": 0.95,
+     "sensitivity": 0.97265625,
+     "specificity": 0.97265625
+    },
+    {
+     "seed": 5,
+     "a": -0.12,
+     "b": 0.94,
+     "sensitivity": 0.96484375,
+     "specificity": 0.958984375
+    },
+    {
+     "seed": 6,
+     "a": -0.12,
+     "b": 0.96,
+     "sensitivity": 0.94140625,
+     "specificity": 0.984375
+    },
+    {
+     "seed": 7,
+     "a": -0.16,
+     "b": 0.95,
+     "sensitivity": 0.939453125,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 8,
+     "a": -0.1,
+     "b": 0.96,
+     "sensitivity": 0.953125,
+     "specificity": 0.974609375
+    },
+    {
+     "seed": 9,
+     "a": -0.16,
+     "b": 0.94,
+     "sensitivity": 0.927734375,
+     "specificity": 0.98828125
+    }
+   ],
+   "strict": {
+    "a": -0.16,
+    "b": 0.96
+   },
+   "sens_mean": 0.9490234375,
+   "spec_mean": 0.98125,
+   "sens_strict_all": 0.927734375,
+   "spec_strict_all": 0.99609375,
+   "argmin_within_1h": 0.771484375,
+   "argmin_median": 8.0,
+   "flagged_by_other_windows": {
+    "3": 0.0,
+    "6": 0.212890625,
+    "12": 0.4609375,
+    "24": 0.1240234375,
+    "48": 0.0205078125
+   }
+  },
+  "12": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": -0.1,
+     "b": 0.96,
+     "sensitivity": 0.984375,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 1,
+     "a": -0.14,
+     "b": 0.96,
+     "sensitivity": 0.970703125,
+     "specificity": 0.99609375
+    },
+    {
+     "seed": 2,
+     "a": -0.1,
+     "b": 0.96,
+     "sensitivity": 0.978515625,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 3,
+     "a": -0.1,
+     "b": 0.96,
+     "sensitivity": 0.994140625,
+     "specificity": 0.986328125
+    },
+    {
+     "seed": 4,
+     "a": -0.08,
+     "b": 0.96,
+     "sensitivity": 0.994140625,
+     "specificity": 0.990234375
+    },
+    {
+     "seed": 5,
+     "a": -0.08,
+     "b": 0.97,
+     "sensitivity": 0.9765625,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 6,
+     "a": -0.08,
+     "b": 0.96,
+     "sensitivity": 0.9921875,
+     "specificity": 0.986328125
+    },
+    {
+     "seed": 7,
+     "a": -0.08,
+     "b": 0.96,
+     "sensitivity": 0.986328125,
+     "specificity": 0.984375
+    },
+    {
+     "seed": 8,
+     "a": -0.08,
+     "b": 0.96,
+     "sensitivity": 0.990234375,
+     "specificity": 0.986328125
+    },
+    {
+     "seed": 9,
+     "a": -0.1,
+     "b": 0.96,
+     "sensitivity": 0.990234375,
+     "specificity": 0.984375
+    }
+   ],
+   "strict": {
+    "a": -0.14,
+    "b": 0.97
+   },
+   "sens_mean": 0.9857421875,
+   "spec_mean": 0.9890625,
+   "sens_strict_all": 0.9677734375,
+   "spec_strict_all": 0.9990234375,
+   "argmin_within_1h": 0.9189453125,
+   "argmin_median": 12.0,
+   "flagged_by_other_windows": {
+    "3": 0.0,
+    "6": 0.0,
+    "8": 0.1181640625,
+    "24": 0.2666015625,
+    "48": 0.0654296875
+   }
+  },
+  "24": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.990234375,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 1,
+     "a": 0.06,
+     "b": 0.98,
+     "sensitivity": 0.99609375,
+     "specificity": 1.0
+    },
+    {
+     "seed": 2,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 0.990234375,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 3,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.990234375,
+     "specificity": 0.99609375
+    },
+    {
+     "seed": 4,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.98828125,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 5,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.990234375,
+     "specificity": 0.990234375
+    },
+    {
+     "seed": 6,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 0.994140625,
+     "specificity": 0.990234375
+    },
+    {
+     "seed": 7,
+     "a": 0.06,
+     "b": 0.98,
+     "sensitivity": 0.994140625,
+     "specificity": 0.994140625
+    },
+    {
+     "seed": 8,
+     "a": 0.1,
+     "b": 0.98,
+     "sensitivity": 0.998046875,
+     "specificity": 0.990234375
+    },
+    {
+     "seed": 9,
+     "a": 0.06,
+     "b": 0.98,
+     "sensitivity": 0.990234375,
+     "specificity": 0.990234375
+    }
+   ],
+   "strict": {
+    "a": 0.0,
+    "b": 0.98
+   },
+   "sens_mean": 0.9921875,
+   "spec_mean": 0.9927734375,
+   "sens_strict_all": 0.9931640625,
+   "spec_strict_all": 0.9951171875,
+   "argmin_within_1h": 0.841796875,
+   "argmin_median": 24.0,
+   "flagged_by_other_windows": {
+    "3": 0.0,
+    "6": 0.0,
+    "8": 0.0,
+    "12": 0.0,
+    "48": 0.390625
+   }
+  },
+  "48": {
+   "splits": [
+    {
+     "seed": 0,
+     "a": 0.02,
+     "b": 0.99,
+     "sensitivity": 0.994140625,
+     "specificity": 1.0
+    },
+    {
+     "seed": 1,
+     "a": 0.02,
+     "b": 0.99,
+     "sensitivity": 0.994140625,
+     "specificity": 1.0
+    },
+    {
+     "seed": 2,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 0.998046875,
+     "specificity": 0.99609375
+    },
+    {
+     "seed": 3,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 0.998046875,
+     "specificity": 0.99609375
+    },
+    {
+     "seed": 4,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 0.998046875,
+     "specificity": 0.99609375
+    },
+    {
+     "seed": 5,
+     "a": -0.02,
+     "b": 0.99,
+     "sensitivity": 0.990234375,
+     "specificity": 1.0
+    },
+    {
+     "seed": 6,
+     "a": -0.1,
+     "b": 0.5,
+     "sensitivity": 0.966796875,
+     "specificity": 0.9921875
+    },
+    {
+     "seed": 7,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.99609375,
+     "specificity": 1.0
+    },
+    {
+     "seed": 8,
+     "a": 0.0,
+     "b": 0.98,
+     "sensitivity": 0.99609375,
+     "specificity": 0.998046875
+    },
+    {
+     "seed": 9,
+     "a": 0.02,
+     "b": 0.98,
+     "sensitivity": 1.0,
+     "specificity": 0.994140625
+    }
+   ],
+   "strict": {
+    "a": -0.1,
+    "b": 0.99
+   },
+   "sens_mean": 0.9931640625,
+   "spec_mean": 0.997265625,
+   "sens_strict_all": 0.9814453125,
+   "spec_strict_all": 1.0,
+   "argmin_within_1h": 0.9951171875,
+   "argmin_median": 48.0,
+   "flagged_by_other_windows": {
+    "3": 0.0,
+    "6": 0.0,
+    "8": 0.0,
+    "12": 0.0009765625,
+    "24": 0.0712890625
+   }
+  }
+ },
+ "application": {
+  "main": {
+   "n_series": 4860,
+   "3": {
+    "flagged": 61,
+    "share": 0.012551440329218106,
+    "flagged_not_rm24": 61,
+    "by_country": {
+     "US": 23,
+     "CN": 5,
+     "DE": 4,
+     "GB": 4,
+     "IN": 3,
+     "KR": 3,
+     "CA": 3,
+     "FI": 2,
+     "ES": 2,
+     "MY": 2
+    }
+   },
+   "6": {
+    "flagged": 88,
+    "share": 0.01810699588477366,
+    "flagged_not_rm24": 88,
+    "by_country": {
+     "US": 17,
+     "IN": 12,
+     "DE": 10,
+     "GB": 10,
+     "NL": 6,
+     "BE": 5,
+     "FR": 4,
+     "ES": 3,
+     "IT": 3,
+     "CN": 2
+    }
+   },
+   "8": {
+    "flagged": 29,
+    "share": 0.005967078189300412,
+    "flagged_not_rm24": 29,
+    "by_country": {
+     "IN": 8,
+     "GB": 4,
+     "US": 4,
+     "ES": 2,
+     "FR": 1,
+     "CN": 1,
+     "BG": 1,
+     "BE": 1,
+     "KR": 1,
+     "IL": 1
+    }
+   },
+   "12": {
+    "flagged": 12,
+    "share": 0.0024691358024691358,
+    "flagged_not_rm24": 12,
+    "by_country": {
+     "US": 4,
+     "IN": 4,
+     "EE": 1,
+     "KG": 1,
+     "NG": 1,
+     "IT": 1
+    }
+   },
+   "24": {
+    "flagged": 163,
+    "share": 0.03353909465020576,
+    "flagged_not_rm24": 24,
+    "by_country": {
+     "TH": 70,
+     "TR": 43,
+     "CL": 20,
+     "AU": 20,
+     "GB": 2,
+     "US": 2,
+     "SG": 2,
+     "CA": 1,
+     "FI": 1,
+     "PT": 1
+    }
+   },
+   "48": {
+    "flagged": 53,
+    "share": 0.010905349794238683,
+    "flagged_not_rm24": 2,
+    "by_country": {
+     "TH": 32,
+     "AU": 8,
+     "TR": 7,
+     "CL": 6
+    }
+   }
+  },
+  "census": {
+   "n_series": 1341,
+   "3": {
+    "flagged": 3,
+    "share": 0.0022371364653243847,
+    "flagged_not_rm24": 3,
+    "by_country": {
+     "AU": 2,
+     "TH": 1
+    }
+   },
+   "6": {
+    "flagged": 15,
+    "share": 0.011185682326621925,
+    "flagged_not_rm24": 13,
+    "by_country": {
+     "TH": 6,
+     "AU": 3,
+     "AE": 3,
+     "TR": 2,
+     "CL": 1
+    }
+   },
+   "8": {
+    "flagged": 4,
+    "share": 0.002982848620432513,
+    "flagged_not_rm24": 4,
+    "by_country": {
+     "TH": 3,
+     "TR": 1
+    }
+   },
+   "12": {
+    "flagged": 3,
+    "share": 0.0022371364653243847,
+    "flagged_not_rm24": 3,
+    "by_country": {
+     "TH": 3
+    }
+   },
+   "24": {
+    "flagged": 597,
+    "share": 0.4451901565995526,
+    "flagged_not_rm24": 87,
+    "by_country": {
+     "TH": 240,
+     "TR": 143,
+     "CL": 128,
+     "AU": 86
+    }
+   },
+   "48": {
+    "flagged": 233,
+    "share": 0.17375093214019388,
+    "flagged_not_rm24": 6,
+    "by_country": {
+     "TH": 133,
+     "AU": 43,
+     "TR": 35,
+     "CL": 22
+    }
+   }
+  }
+ }
+}

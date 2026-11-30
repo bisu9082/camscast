@@ -42,7 +42,8 @@ Users of open archives should test the averaging interval before using PM record
 Open platforms that collect and redistribute measurements from government monitoring networks
 have made ground-based air-quality data available worldwide \cite{rosales2025}. Their records feed
 global analyses of pollution change \cite{venter2020}, reconstructions of monitoring datasets
-\cite{tan2022openaq}, nowcasting benchmarks in data-sparse regions \cite{kim2026nowcast},
+\cite{tan2022openaq}, nowcasting benchmarks in data-sparse regions \cite{kim2026nowcast}, global forecasting benchmarks
+built from thousands of archived hourly station records \cite{xu2026aqbench},
 machine-learning models whose evaluation depends on what the target values
 represent \cite{tang2024ml}, and the evaluation of atmospheric composition models such as the
 Copernicus Atmosphere Monitoring Service (CAMS) \cite{inness2019}. Users treat the records as
@@ -101,21 +102,26 @@ of 1.00 (0.99--1.00). On the 1,110 reference series of the independent sample, t
 sensitivity of 0.91 (0.90--0.93) and a specificity of 0.997 (0.994--1.000), and the lenient rule
 a sensitivity of 0.94 (0.92--0.95) and a specificity of 0.99 (0.98--0.99). It flagged none of the series whose time order
 was shuffled. Its response is specific to 24-h windows: the share flagged rose from 0.004 for 1-h
-to 0.94 for 24-h trailing means but was 0.05 for 48-h means, so the shares reported below are
-lower bounds for running means of any length. Of 136 station-months of the Abu Dhabi network,
+to 0.94 for 24-h trailing means but was 0.05 for 48-h means. Tested at the matching lag, the same
+signature identifies running means of 8 to 48~h (held-out sensitivity 0.95--0.99, specificity
+0.98--1.00) but not of 3 or 6~h (specificity 0.87 and 0.96). Of 136 station-months of the Abu Dhabi network,
 whose archive is known to hold running means, 74\% were flagged.
 
 \textbf{Running means are rare overall but systematic within national networks.} In the
 independent sample (4,862 PM series at 3,695 locations in 115 countries), 2.9\% (2.3--3.5) of
 series were 24-h running means under the strict rule and 4.3\% (3.7--5.1) under the lenient
 rule. Corrected for misclassification with the rates above, the two rules agree: 2.8\% (2.1--3.5)
-and 3.4\% (2.4--4.4). Of the 139 strictly flagged series, 135 were in four countries. The census of every archive
+and 3.4\% (2.4--4.4). No other window length showed a comparable signal: the rules for 8- and 12-h
+windows flagged 0.6\% and 0.2\% of series, close to their false-positive rates and spread across
+countries, and 51 of the 53 series flagged as 48-h means were 24-h means. Of the 139 strictly flagged series, 135 were in four countries. The census of every archive
 location in these countries confirmed the pattern (Figure~1): 68\% (60--75) of 197 PM series in
 T\"urkiye, 40\% (36--45) of 547 in Thailand, 37\% (30--45) of 198 in Chile and 21\% (16--27) of
 387 in Australia. In the United States, 1 of 1,455 series was flagged. In T\"urkiye the flagged
 series date from 2023; the 18 more recent series in the archive were not flagged. Elsewhere the
 problem is current: of the series from 2026, 42\% were flagged in Thailand, 40\% in Chile and 35\%
-in Australia. In Chile the
+in Australia. The averaging follows the source agency: in Australia all flagged series came from
+two of eight jurisdictions, Queensland (77 of 96 series) and the Australian Capital Territory (5 of 8),
+and none from the other six (0 of 283). In Chile the
 lenient rule flags 81\% of series, which suggests smoothing that the 24-h signature captures only
 in part.
 
@@ -150,8 +156,9 @@ Peak concentrations, exceedance hours and lag structures estimated from such rec
 and displaced in time.
 
 \textbf{Implications.} A model, a statistical correction or a machine-learning predictor evaluated
-against these series is judged against a quantity it does not predict. The error is invisible in
-the archive's metadata, concentrated in whole national networks, and present in the countries
+against these series is judged against a quantity it does not predict. The archive files carry no
+field for the averaging period, so the error is invisible without examining the data; it is
+concentrated in particular agency networks and present in the countries
 where open data are often the only practical source. Three checks follow. Users of archived PM
 data should test each series for the running-mean signature, which takes a few lines of code;
 analyses that combine networks should report the averaging interval by country. Platforms that
@@ -162,7 +169,7 @@ on timing, such as lag structures or hourly peaks; we quantified the effect on p
 not on any health estimate.
 
 \textbf{Limitations.} Regulatory status was inferred from co-reported gases; one month per location
-was analysed; the detector targets 24-h trailing windows; the model comparison used the CAMS
+was analysed; running means shorter than about 8~h cannot be recognized with this signature; the model comparison used the CAMS
 forecast rather than a reanalysis; sensitivity and specificity were measured on networks in the
 United States and Europe and are assumed to hold elsewhere; for T\"urkiye and Chile no agency data or documentation could
 be obtained to confirm the averaging (the Chilean national portal refused automated access).
@@ -192,7 +199,7 @@ means and for other multi-pollutant series.}
 The OpenAQ archive, the ACT air-quality data and the CAMS forecasts are publicly available
 \cite{openaqarchive,actdata,openmeteo}. The analysis code, the coordinate index of all archive
 locations, the features and classification of every analysed series, and all derived results are
-deposited at Zenodo (camscast release v2.1.1, folder \texttt{estl/},
+deposited at Zenodo (camscast release v2.1.2, folder \texttt{estl/},
 \url{https://doi.org/10.5281/zenodo.24440611}).
 
 \begin{acknowledgement}
@@ -208,7 +215,7 @@ competing financial interest.
 \begin{suppinfo}
 Supporting Information (PDF): archive, samples and coordinate index; detector features, replaced
 first rule, split-half calibration and validation of both rules; sanity checks; prevalence corrected
-for misclassification; census by country and year; ground truth for PM$_{2.5}$ and PM$_{10}$; peaks
+for misclassification; window-length scan; census by country and year and of Australia by jurisdiction; ground truth for PM$_{2.5}$ and PM$_{10}$; peaks
 and timing of running means; effect on model correlation; list of scripts. Flagged series (CSV):
 every series classed as a 24-h running mean, with source, country, location, coordinates, pollutant,
 month and detector features.

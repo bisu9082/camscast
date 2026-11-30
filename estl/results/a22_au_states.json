@@ -1,0 +1,66 @@
+{
+ "Australian Capital Territory": {
+  "series": 8,
+  "locations": 5,
+  "strict": 5,
+  "lenient": 6,
+  "strict_share": 0.625,
+  "y2026": "5/8"
+ },
+ "New South Wales": {
+  "series": 95,
+  "locations": 60,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/21"
+ },
+ "Northern Territory": {
+  "series": 2,
+  "locations": 2,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/2"
+ },
+ "Queensland": {
+  "series": 96,
+  "locations": 56,
+  "strict": 77,
+  "lenient": 80,
+  "strict_share": 0.802,
+  "y2026": "73/88"
+ },
+ "South Australia": {
+  "series": 5,
+  "locations": 5,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/4"
+ },
+ "Tasmania": {
+  "series": 73,
+  "locations": 39,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/5"
+ },
+ "Victoria": {
+  "series": 94,
+  "locations": 77,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/83"
+ },
+ "Western Australia": {
+  "series": 14,
+  "locations": 13,
+  "strict": 0,
+  "lenient": 0,
+  "strict_share": 0.0,
+  "y2026": "0/12"
+ }
+}

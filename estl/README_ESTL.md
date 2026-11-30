@@ -21,8 +21,9 @@ the CAMS global forecast through the Open-Meteo air-quality API. Raw downloads a
 | figures, SI tables | code/a10_figures.py, code/a13_si_tables.py | figures/, manuscript/si_*.tex |
 | validation by rule, corrected prevalence | code/a17_validation_by_rule.py, code/a18_corrected_prevalence.py | a17_*, a18_* |
 | peaks and timing | code/a19_exposure_relevance.py | a19_* |
+| window-length scan, Australia by jurisdiction | code/a21_window_scan.py, code/a23_window_summary.py, code/a22_au_states.py | a21_*, a22_*, a23_* |
 | completion reports (Korean; not part of the analysis) | code/a15_reports.py, code/a16_step8.py | — |
-| number check | code/a11_verify_letter.py | (prints 44 phrases, 0 missing) |
+| number check | code/a11_verify_letter.py | (prints 51 phrases, 0 missing) |
 
 Detector: r24_inc = corr(dx_t, dx_{t-24}) of hourly increments, acf1 = lag-1 autocorrelation;
 strict rule r24_inc <= -0.04 and acf1 >= 0.99; lenient rule <= 0.00 and >= 0.96.
