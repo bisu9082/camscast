@@ -67,7 +67,7 @@ cchk = [f"sensitivity {V['strict']['sensitivity'][0]:.2f}, specificity {V['stric
         f"(r = {a7['Civic_pm25']['r_vs_aqi_basis']:.5f})", f"lag the hourly signal by {X['reference']['lag_h'][0]:.0f}~h",
         f"{p(S['TH'])}\\% in Thailand, {p(S['CL'])}\\% in Chile and {p(S['AU'])}\\% in Australia",
         "OpenAQ; particulate matter; data quality; averaging interval; air quality index; model evaluation",
-        "release v2.1.3"]
+        "release v2.1.4"]
 kw = re.search(r"\\keywords\{([^}]*)\}", tex).group(1)
 assert cov is None or kw.replace(", ", "; ") in cov, "keywords differ between letter and cover letter"
 bad_c = [c for c in cchk if c not in cov] if cov else []
