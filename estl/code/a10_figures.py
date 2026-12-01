@@ -81,18 +81,23 @@ for sp in ("top", "right"): a2.spines[sp].set_visible(False)
 a2.text(-0.2, 1.22, "b", transform=a2.transAxes, fontsize=10, fontweight="bold")
 save(fig, "Fig2_groundtruth_impact")
 
-# ---------- TOC graphic (3.25 x 1.75 in per ACS)
-fig = plt.figure(figsize=(3.25, 1.75)); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
-box = dict(boxstyle="round,pad=0.3", fc="#f4f4f4", ec="#9a9a9a", lw=0.6)
-ax.text(0.03, 0.80, "agency\n1-h PM", ha="left", va="center", bbox=box)
-ax.text(0.33, 0.80, "24-h mean\n(AQI basis)", ha="left", va="center", bbox=dict(box, fc="#fde9e7", ec=RED))
-ax.text(0.69, 0.80, "archive:\n'hourly'", ha="left", va="center", bbox=box)
-for x0, x1 in ((0.215, 0.315), (0.585, 0.675)):
-    ax.annotate("", (x1, 0.80), (x0, 0.80), arrowprops=dict(arrowstyle="->", lw=0.9, color=INK2))
-pc = lambda c: f"{100*ci['census'][c]['rm_strict']['share']:.0f}%"
-ax.text(0.03, 0.47, f"24-h running means among PM series:\nTR {pc('TR')}   TH {pc('TH')}   CL {pc('CL')}   AU {pc('AU')}", ha="left", va="center", color=RED, fontweight="bold")
-a5m = json.load(open(os.path.join(R, "a5_main.json")))["flagged"]
-ax.text(0.03, 0.15, f"model r: {a5m['r_inst_median']:.2f} hour by hour, {a5m['r_trail_median']:.2f} averaged alike", ha="left", va="center", color=INK)
+# ---------- TOC graphic (3.25 x 1.75 in per ACS): map of flagged locations + Canberra series
+pc = {c: 100 * ci["census"][c]["rm_strict"]["share"] for c in ("TR", "TH", "CL", "AU")}
+fig = plt.figure(figsize=(3.25, 1.75))
+ax = fig.add_axes([0.0, 0.06, 0.60, 0.84])
+ax.scatter(g.lon, g.lat, s=0.07, c="#9e9e9e", lw=0, rasterized=True)
+ax.scatter(fl.lon, fl.lat, s=2.5, c=RED, lw=0, rasterized=True, zorder=3)
+ax.set_xlim(-170, 180); ax.set_ylim(-56, 72); ax.set_aspect(1.1); ax.axis("off")
+for c, (x, y_, ha) in {"TR": (35, 64, "center"), "TH": (80, 0, "center"), "CL": (-82, -42, "right"), "AU": (140, -49, "center")}.items():
+    ax.text(x, y_, f"{c} {pc[c]:.0f}%", color=RED, fontweight="bold", ha=ha, va="center")
+w2a, w2b = pd.Timestamp("2026-09-09", tz="UTC"), pd.Timestamp("2026-09-13", tz="UTC")
+sx = fig.add_axes([0.64, 0.25, 0.34, 0.52])
+sx.plot(a.loc[w2a:w2b].index, a.loc[w2a:w2b, "pm2_5_1_hr"].values, color="#a6a6a6", lw=0.7)
+sx.plot(o.loc[w2a:w2b].index, o.loc[w2a:w2b].values, color=RED, lw=1.8)
+sx.set_xticks([]); sx.set_yticks([])
+for sp in ("top", "right", "left"): sx.spines[sp].set_visible(False)
+sx.spines["bottom"].set_color("#a6a6a6")
+fig.text(0.64, 0.84, "Canberra 1-h", color=INK2)
+fig.text(0.64, 0.10, "archive 'hourly'", color=RED, fontweight="bold")
 save(fig, "TOC_graphic")
-for t_ in []: pass
 print("figures written")
