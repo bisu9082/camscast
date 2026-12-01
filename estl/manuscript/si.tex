@@ -15,7 +15,7 @@ Jin Yoo, Jeongyun Kim, Doo-Hee Lee, Ku Kang
 \end{center}
 
 \noindent Every value in this document is produced by the scripts named in each section from public
-data (code and derived results: camscast release v2.1.2, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 5. Tables: S1--S9. A separate
+data (code and derived results: camscast release v2.1.3, folder \texttt{estl/}, \url{https://doi.org/10.5281/zenodo.24440611}). Pages: 5. Tables: S1--S10. A separate
 file, \texttt{SI\_flagged\_series.csv}, lists every series classed as a 24-h running mean (516 series
 at 372 locations; random sample and census).
 
@@ -132,6 +132,15 @@ fewer than 20 days, so they do not enter the census; the UAE series analysed are
 \resizebox{\textwidth}{!}{\input{si_census}}
 \end{table}
 
+\textbf{Station type} (\texttt{a26\_station\_type.py}, Table~\ref{tab:stype}). Locations reporting a
+gaseous pollutant in the same month (multi-pollutant, a proxy for regulatory monitors) are compared with
+PM-only locations.
+
+\begin{table}[h]\centering\small
+\caption{Census by station type (strict rule; flagged/series).}\label{tab:stype}
+\input{si_stationtype}
+\end{table}
+
 \textbf{Australia by jurisdiction} (\texttt{a22\_au\_states.py}, Table~\ref{tab:au}). Each Australian state and
 territory runs its own monitoring network. All 82 flagged Australian series come from Queensland and the
 Australian Capital Territory, the two agencies whose index documentation or data show 24-h averaging
@@ -207,7 +216,7 @@ Scripts (Python 3; numpy, pandas, scipy, reverse\_geocoder): \texttt{a1\_sample\
 \texttt{a10\_figures.py}, \texttt{a11\_verify\_letter.py}, \texttt{a12\_within\_country.py},
 \texttt{a13\_si\_tables.py}, \texttt{a17\_validation\_by\_rule.py},
 \texttt{a18\_corrected\_prevalence.py}, \texttt{a19\_exposure\_relevance.py},
-\texttt{a21\_window\_scan.py}, \texttt{a22\_au\_states.py}, \texttt{a23\_window\_summary.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
+\texttt{a21\_window\_scan.py}, \texttt{a22\_au\_states.py}, \texttt{a23\_window\_summary.py}, \texttt{a26\_station\_type.py}. \texttt{a11\_verify\_letter.py} rebuilds every number quoted in the Letter
 from the result files. To test a series of one's own, compute r24\_inc and acf1 as above and apply the
 strict rule.
 \end{document}

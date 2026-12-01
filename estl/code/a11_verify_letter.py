@@ -54,6 +54,25 @@ assert sum(v["strict"] for v in AU.values()) == round(ci["AU"]["rm_strict"]["sha
 CA = J("a21_window_scan.json")["calibration"]; se = [CA[w]["sens_mean"] for w in ("8", "12", "24", "48")]; sp = [CA[w]["spec_mean"] for w in ("8", "12", "24", "48")]
 chk += [f"(held-out sensitivity {min(se):.2f}--{max(se):.2f}, specificity\n{min(sp):.2f}--{max(sp):.2f})".replace("\n", " "),
         f"(specificity {CA['3']['spec_mean']:.2f} and {CA['6']['spec_mean']:.2f})"]
+ST = J("a26_station_type.json"); pp = lambda d: p(d["flagged"] / d["series"])
+chk += [f"{pp(ST['TR']['multi'])}\\% in T\\\"urkiye and {pp(ST['TH']['multi'])}\\% in Thailand",
+        f"where all came from the two jurisdictions"]
+assert sum(v["strict"] for k, v in AU.items() if k in ("Queensland", "Australian Capital Territory")) == sum(v["strict"] for v in AU.values())
+# cover letter: every number it quotes must match the results
+CL = os.path.join(H, "..", "manuscript", "cover_letter.tex")
+cov = re.sub(r"\s+", " ", open(CL).read()) if os.path.exists(CL) else None
+cchk = [f"sensitivity {V['strict']['sensitivity'][0]:.2f}, specificity {V['strict']['specificity'][0]:.3f}",
+        f"{100*m['rm_strict']['share']:.1f}\\% of PM series sampled from 115",
+        f"the share is {p(ci['AU']['rm_strict']['share'])}--{p(ci['TR']['rm_strict']['share'])}\\%",
+        f"(r = {a7['Civic_pm25']['r_vs_aqi_basis']:.5f})", f"lag the hourly signal by {X['reference']['lag_h'][0]:.0f}~h",
+        f"{p(S['TH'])}\\% in Thailand, {p(S['CL'])}\\% in Chile and {p(S['AU'])}\\% in Australia",
+        "OpenAQ; particulate matter; data quality; averaging interval; air quality index; model evaluation",
+        "release v2.1.3"]
+kw = re.search(r"\\keywords\{([^}]*)\}", tex).group(1)
+assert cov is None or kw.replace(", ", "; ") in cov, "keywords differ between letter and cover letter"
+bad_c = [c for c in cchk if c not in cov] if cov else []
+for c in bad_c: print("MISSING (cover letter):", c)
+assert not bad_c
 W = J("a12_within_country.json")
 f2 = lambda x: (f"$+$" if x >= 0 else "$-$") + f"{abs(x):.3f}"
 for cc in ("TH", "CL", "TR", "AU"):

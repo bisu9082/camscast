@@ -1,0 +1,50 @@
+{
+ "TR": {
+  "multi": {
+   "flagged": 130,
+   "series": 178,
+   "y2026": "0/2"
+  },
+  "pm_only": {
+   "flagged": 3,
+   "series": 19,
+   "y2026": "0/13"
+  }
+ },
+ "TH": {
+  "multi": {
+   "flagged": 74,
+   "series": 96,
+   "y2026": "53/66"
+  },
+  "pm_only": {
+   "flagged": 147,
+   "series": 451,
+   "y2026": "134/378"
+  }
+ },
+ "CL": {
+  "multi": {
+   "flagged": 27,
+   "series": 86,
+   "y2026": "27/73"
+  },
+  "pm_only": {
+   "flagged": 47,
+   "series": 112,
+   "y2026": "46/108"
+  }
+ },
+ "AU": {
+  "multi": {
+   "flagged": 31,
+   "series": 114,
+   "y2026": "27/46"
+  },
+  "pm_only": {
+   "flagged": 51,
+   "series": 273,
+   "y2026": "51/177"
+  }
+ }
+}

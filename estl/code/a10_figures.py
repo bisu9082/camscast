@@ -89,8 +89,10 @@ ax.text(0.33, 0.80, "24-h mean\n(AQI basis)", ha="left", va="center", bbox=dict(
 ax.text(0.69, 0.80, "archive:\n'hourly'", ha="left", va="center", bbox=box)
 for x0, x1 in ((0.215, 0.315), (0.585, 0.675)):
     ax.annotate("", (x1, 0.80), (x0, 0.80), arrowprops=dict(arrowstyle="->", lw=0.9, color=INK2))
-ax.text(0.03, 0.47, "24-h running means among PM series:\nTR 68%   TH 40%   CL 37%   AU 21%", ha="left", va="center", color=RED, fontweight="bold")
-ax.text(0.03, 0.15, "model r: 0.22 hour by hour, 0.43 averaged alike", ha="left", va="center", color=INK)
+pc = lambda c: f"{100*ci['census'][c]['rm_strict']['share']:.0f}%"
+ax.text(0.03, 0.47, f"24-h running means among PM series:\nTR {pc('TR')}   TH {pc('TH')}   CL {pc('CL')}   AU {pc('AU')}", ha="left", va="center", color=RED, fontweight="bold")
+a5m = json.load(open(os.path.join(R, "a5_main.json")))["flagged"]
+ax.text(0.03, 0.15, f"model r: {a5m['r_inst_median']:.2f} hour by hour, {a5m['r_trail_median']:.2f} averaged alike", ha="left", va="center", color=INK)
 save(fig, "TOC_graphic")
 for t_ in []: pass
 print("figures written")
